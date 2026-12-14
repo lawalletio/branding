@@ -5,7 +5,7 @@
   "type": "module",
   "license": "MIT",
   "repository": "github:lawalletio/branding",
-  "homepage": "https://github.com/lawalletio/branding#readme",
+  "homepage": "https://lawalletio.github.io/branding/",
   "keywords": ["lawallet", "brand", "design-tokens", "design-system", "bitcoin", "lightning"],
   "files": ["tokens", "logo", "symbols", "icons", "components", "DESIGN.md", "AGENTS.md", "llms.txt", "TRADEMARKS.md"],
   "exports": {

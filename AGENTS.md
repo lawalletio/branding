@@ -49,12 +49,13 @@ Or reference files directly: `https://raw.githubusercontent.com/lawalletio/brand
 ## Editing this repository
 
 - `tokens/lawallet.tokens.json` is the only source of values. After changing it run `python3 scripts/build_tokens.py`; it regenerates the other files in `tokens/` and the front matter of `DESIGN.md`. Never edit generated files by hand.
-- Before committing run `python3 scripts/build_tokens.py --check` and `python3 scripts/check_links.py`. CI runs both.
+- Before committing run `python3 scripts/build_tokens.py --check`, `python3 scripts/check_links.py` and `python3 scripts/site/build_site.py`. CI runs all three.
 - A changed value must be changed in the guideline that states it, in the same commit.
 - New files follow `lawallet-<asset>-<variant>.<ext>`, lowercase with hyphens, no version numbers in names.
 - Every new file gets a line in `llms.txt`; every user-visible change a line in `CHANGELOG.md`.
 - Guidelines are written as rules in the present tense, with a status (final, carried, measured, open). Do not write rules the maintainers have not decided: mark them **open**.
 - `components/components.css` and `components/index.html` are one unit: a class used in one exists in the other.
-- No build tools. The Python standard library is enough for the checks and the token build; `social/render.sh` needs Chrome, and `scripts/artwork/build_artwork.py` (which redraws the pictures in `guidelines/img/`) needs Chrome and Pillow.
+- No build tools. The Python standard library is enough for the checks, the token build and the site build; `social/render.sh` needs Chrome, and `scripts/artwork/build_artwork.py` (which redraws the pictures in `guidelines/img/`) needs Chrome and Pillow.
 - Do not edit a picture in `guidelines/img/` by hand: change its function in `scripts/artwork/build_artwork.py` and run it for that picture.
+- The site is generated: `python3 scripts/site/build_site.py` writes it to `_site/` from the Markdown files, the folders and `tokens/tokens.json`. Never edit `_site/`, and never write a page of the site by hand. A new guideline, logo file, symbol, token, example or post appears on its own; a new top-level folder needs a line in `navigation()` and, if it should have a gallery, a `@page` function in that script. The build fails on a link to a file that is not there, and CI runs it.
 - How to add a guideline, an asset type or animations: [`CONTRIBUTING.md`](CONTRIBUTING.md).

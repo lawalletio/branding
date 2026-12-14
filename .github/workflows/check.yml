@@ -7,3 +7,4 @@ jobs:
       - uses: actions/checkout@v4
       - run: python3 scripts/build_tokens.py --check
       - run: python3 scripts/check_links.py
+      - run: python3 scripts/site/build_site.py

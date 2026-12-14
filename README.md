@@ -106,6 +106,20 @@ Formats: `post` 1080 × 1350, `square`, `story`, `wide` 1600 × 900, `og` 1200 �
 
 Not here yet: animation files, CMYK and Pantone values, native Android and iOS token files, a Figma library. [`CONTRIBUTING.md`](CONTRIBUTING.md) says where each will go.
 
+## The site
+
+The kit can be browsed as a website, at **[lawalletio.github.io/branding](https://lawalletio.github.io/branding/)**: the guidelines as pages, the logo, tokens, symbols and post examples as galleries, the components and examples running live, with search across all of it. Nothing on it is written by hand. One script reads the files of this repository and writes the site, so it changes when the kit changes:
+
+```bash
+python3 scripts/site/build_site.py
+```
+
+```bash
+python3 -m http.server -d _site 4311
+```
+
+Then open `http://localhost:4311` to see it before you push. [`.github/workflows/site.yml`](.github/workflows/site.yml) builds and publishes it with GitHub Pages on every push to `main`.
+
 ## Changing the kit
 
 `tokens/lawallet.tokens.json` is the source of every value. Edit it, then:

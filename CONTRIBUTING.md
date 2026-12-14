@@ -12,7 +12,11 @@ python3 scripts/build_tokens.py --check
 python3 scripts/check_links.py
 ```
 
-CI runs both. Then:
+```bash
+python3 scripts/site/build_site.py
+```
+
+CI runs all three. The last one builds the site into `_site/` and fails if a page links to a file that is not there; serve it with `python3 -m http.server -d _site 4311` to see your change as a visitor will. Then:
 
 - Add a line to [`llms.txt`](llms.txt) for every new file an AI should know about.
 - Add a line to [`CHANGELOG.md`](CHANGELOG.md).
@@ -38,7 +42,8 @@ CI runs both. Then:
 | A new kind of social post | A new template file in `social/` next to `template.html`, taking the same parameters where they apply |
 | An example | One self-contained HTML file in `examples/` that loads only `tokens/tokens.css`, `components/components.css` and files from the kit |
 | Animations | A `motion/` folder at the root, as described under *Adding animations* in [`guidelines/motion.md`](guidelines/motion.md) |
-| A new kind of asset (sound, 3D, video end cards, a Figma library) | A new top-level folder named for the asset, with a `README.md` that lists its files, a guideline page for its rules, and a row in the main [`README.md`](README.md) |
+| A new kind of asset (sound, 3D, video end cards, a Figma library) | A new top-level folder named for the asset, with a `README.md` that lists its files, a guideline page for its rules, and a row in the main [`README.md`](README.md). Its README becomes a page of the site on its own; give it a place in `navigation()` in `scripts/site/build_site.py` |
+| A page of the site | Nothing: the site is built from the files above. Change the file, not the site. Its frame and its look are `scripts/site/build_site.py`, `site.css` and `site.js` |
 | A translation of the guidelines | `guidelines/<language code>/` mirroring the English file names. English stays the source |
 
 ## Writing guidelines

@@ -4,6 +4,7 @@ Versions follow [semantic versioning](https://semver.org): a major version chang
 
 ## Unreleased
 
+- The site: `scripts/site/build_site.py` turns the kit into a website with a page per guideline, galleries for the logo, tokens, symbols and posts, the components and examples running live, a page that starts from what you are making, and search. It is generated from the files of the kit and published by `.github/workflows/site.yml` on every push to `main`.
 - Product posts: `social/product.html` draws a feature announcement with the screen it lives on, with one look for the Android app (phone, dome, filled round tag) and another for the backoffice (browser window, grid, outlined square tag). Twelve examples in `social/examples/`, their screens in `social/screens/`, and the rule, still open, in `guidelines/social-media.md`.
 - The artwork generator: `scripts/artwork/build_artwork.py` draws the fourteen pictures in `guidelines/img/`, with its stylesheet and sprite beside it. The pictures were redrawn with it; nothing visible changed.
 

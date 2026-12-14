@@ -5,7 +5,7 @@ import os, re, sys
 root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 bad = []
 for folder, dirs, files in os.walk(root):
-    dirs[:] = [d for d in dirs if d not in ('.git', 'node_modules')]
+    dirs[:] = [d for d in dirs if d not in ('.git', 'node_modules', '_site')]
     for name in files:
         if not (name.endswith('.md') or name == 'llms.txt'): continue
         text = re.sub(r'```.*?```', '', open(os.path.join(folder, name), encoding='utf-8').read(), flags=re.S)

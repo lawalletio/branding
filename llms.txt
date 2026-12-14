@@ -2,6 +2,8 @@
 
 > The LaWallet brand kit: logo files, design tokens, components, guidelines and social templates for building any LaWallet service, app, web page, post or product. LaWallet is a Lightning wallet built for communities. The look: a near-black canvas (#0A0A0A), one network colour of light at a time (Lightning blue #4C8DFF, Bitcoin orange #F7931A, dollar teal #009393), Geist 800 headlines, Geist Mono labels, glass controls.
 
+The kit as a website: https://lawalletio.github.io/branding/
+
 Start with DESIGN.md. Never redraw the logo; use the files. Never hard-code a value; use a token. One tone per page. Paths are relative to https://raw.githubusercontent.com/lawalletio/branding/main/
 
 ## Start here
@@ -79,5 +81,6 @@ Start with DESIGN.md. Never redraw the logo; use the files. Never hard-code a va
 - [CONTRIBUTING.md](CONTRIBUTING.md): adding guidelines, assets and animations
 - [scripts/build_tokens.py](scripts/build_tokens.py): regenerates tokens/ and the DESIGN.md front matter from the token source
 - [scripts/artwork/build_artwork.py](scripts/artwork/build_artwork.py): draws the pictures in guidelines/img/
+- [scripts/site/build_site.py](scripts/site/build_site.py): builds the brand site into _site/ from the files of the kit, with its stylesheet site.css and its script site.js beside it. Published by .github/workflows/site.yml
 - [CHANGELOG.md](CHANGELOG.md): what changed
 - [LICENSE](LICENSE): MIT, for code and tokens

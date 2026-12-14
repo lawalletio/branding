@@ -4,6 +4,7 @@ Versions follow [semantic versioning](https://semver.org): a major version chang
 
 ## Unreleased
 
+- Product posts: `social/product.html` draws a feature announcement with the screen it lives on, with one look for the Android app (phone, dome, filled round tag) and another for the backoffice (browser window, grid, outlined square tag). Twelve examples in `social/examples/`, their screens in `social/screens/`, and the rule, still open, in `guidelines/social-media.md`.
 - The artwork generator: `scripts/artwork/build_artwork.py` draws the fourteen pictures in `guidelines/img/`, with its stylesheet and sprite beside it. The pictures were redrawn with it; nothing visible changed.
 
 ## 0.1.0 · 2026-12-14

@@ -47,7 +47,7 @@ Rendered examples of every format are in [`social/examples/`](../social/examples
 | Google Play | Feature graphic | 1024 × 500, no transparency | Focus in the centre third |
 | All | Avatar | 400 × 400 minimum, upload at 1024 | Circular crop: the isotype stays inside the middle 61% |
 
-The template renders `post`, `square`, `story`, `wide` (1600 × 900) and `og` (1200 × 630). Platforms change their overlays without notice: check a test upload before a campaign.
+The statement template renders `post`, `square`, `story`, `wide` (1600 × 900) and `og` (1200 × 630); the product template renders `post` and `wide`. Platforms change their overlays without notice: check a test upload before a campaign.
 
 ## Layout rules
 
@@ -59,7 +59,7 @@ The template renders `post`, `square`, `story`, `wide` (1600 × 900) and `og` (1
 
 ## Kinds of post
 
-**carried**, and only the first is drawn in the rebrand so far. The others follow the same canvas, margin, logo and type.
+**carried**. The statement is drawn in the rebrand, and the product and feature posts are drawn as a proposal in [Product posts](#product-posts). The others follow the same canvas, margin, logo and type.
 
 1. **Statement**: one idea, two beats. The post above. The workhorse.
 2. **Product**: headline above, one real screen bleeding off the bottom, the screen's network as the tone.
@@ -71,6 +71,35 @@ The template renders `post`, `square`, `story`, `wide` (1600 × 900) and `og` (1
 Rotate: never the same kind three posts in a row, and no more than one product post in every three.
 
 **Carousels**: slide 1 is a statement that sets the hook. Middle slides carry one idea each, with a mono counter (`02 / 05`) top right. The last slide is the centred logo plus one link. One tone for the whole carousel.
+
+## Product posts
+
+> Status: **open**. Drawn in December 2026 and not yet confirmed by the maintainers.
+
+<p>
+  <img src="../social/examples/android-post-usdt-wallet.png" alt="Android post: a phone on a green dome, tagged Android" width="32%">
+  <img src="../social/examples/backoffice-post-usdt-receive.png" alt="Backoffice post: a browser window on a grid, tagged Backoffice" width="32%">
+</p>
+
+A product post announces a feature and shows the screen it lives on. **The product decides the look**, so the post says which LaWallet it is about before anyone reads it. Three things change together:
+
+| | Android app | Backoffice (the web admin of lawallet-nwc) |
+| --- | --- | --- |
+| Screen | A phone, 44% of the short side wide, on the right, bleeding off the bottom | A browser window with an address bar, bleeding off the right and the bottom |
+| Backdrop | The tone's dome and pool, as in the app | A grid of 4.5% of the short side in white at 5%, with a glow of the tone behind the window |
+| Tag, top right, as tall as the logo | Filled white, fully round: a phone icon and `ANDROID` | Outlined in white at 55%, corners of 0.9%: a monitor icon and `BACKOFFICE` |
+| Footer | `lawallet.io` | `github.com/lawalletio/lawallet-nwc` |
+
+What stays the same:
+
+- Margin, logo, eyebrow, headline and footer are those of [the post](#the-post). There is no watermark: the screen takes its place.
+- **The tone is the network of the feature, never the product.** A USDT feature is green on both.
+- The eyebrow says what is new and where: `new in 1.10 · usdt wallets`.
+- The headline is two lines. One sentence may follow it, in Geist 400 at 3.1% of the short side, white at 60%.
+- The screen is real and shows test data. It fades into Night over the last 24% of the short side, and the footer sits on that.
+- Sizes: 1080 × 1350 for Instagram, 1600 × 900 for X.
+
+The iOS app and the web wallet have no look yet. Template and examples: [`social/README.md`](../social/README.md#product-posts).
 
 ## Writing a post
 

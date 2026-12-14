@@ -63,7 +63,9 @@ Start with DESIGN.md. Never redraw the logo; use the files. Never hard-code a va
 
 - [social/README.md](social/README.md): how to make a post
 - [social/template.html](social/template.html): one template, driven by query parameters (format, tone, eyebrow, head, size, symbol, footer)
-- [social/render.sh](social/render.sh): renders the template to PNG with headless Chrome
+- [social/product.html](social/product.html): the product post, a feature with its screen. product=android draws a phone on the tone's dome, product=web a browser window on a grid, for the backoffice (shot, sub, tag, url, shift)
+- [social/render.sh](social/render.sh): renders either template to PNG with headless Chrome
+- [social/screens/](social/screens): app and backoffice screens with test data, for product posts
 - [social/examples/](social/examples): rendered posts in every format
 
 ## Examples

@@ -29,7 +29,7 @@ Every page, and every section that differs from its page, carries one of these:
 ## Adding a page
 
 1. Add `guidelines/<topic>.md`, with a status line under the title and rules written as rules ("The logo sits top left"), not as history.
-2. Put its pictures in `guidelines/img/` as WebP on Night (`#0A0A0A`), 2000 px wide at most.
+2. Put its pictures in `guidelines/img/` as WebP on Night (`#0A0A0A`). The existing ones are drawn by [`scripts/artwork/build_artwork.py`](../scripts/artwork/build_artwork.py): add a function there and an entry in its `KINDS`, so the picture can be redrawn when a rule changes.
 3. Add a row to the table above and a line to [`llms.txt`](../llms.txt). If the page changes a value, change the token in [`tokens/lawallet.tokens.json`](../tokens/lawallet.tokens.json) and [`DESIGN.md`](../DESIGN.md) in the same pull request.
 
 Topics that are expected and have no page yet: sound, data visualisation, email, partner lockups, native (Android and iOS) tokens.

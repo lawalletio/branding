@@ -2,6 +2,10 @@
 
 Versions follow [semantic versioning](https://semver.org): a major version changes or removes a token, a file name or a rule; a minor version adds; a patch fixes.
 
+## Unreleased
+
+- The artwork generator: `scripts/artwork/build_artwork.py` draws the fourteen pictures in `guidelines/img/`, with its stylesheet and sprite beside it. The pictures were redrawn with it; nothing visible changed.
+
 ## 0.1.0 · 2026-12-14
 
 First version of the kit, from the brand manual of December 2026 (the rebrand).

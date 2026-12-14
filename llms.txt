@@ -75,5 +75,7 @@ Start with DESIGN.md. Never redraw the logo; use the files. Never hard-code a va
 
 - [fonts/README.md](fonts/README.md): loading Geist and Geist Mono
 - [CONTRIBUTING.md](CONTRIBUTING.md): adding guidelines, assets and animations
+- [scripts/build_tokens.py](scripts/build_tokens.py): regenerates tokens/ and the DESIGN.md front matter from the token source
+- [scripts/artwork/build_artwork.py](scripts/artwork/build_artwork.py): draws the pictures in guidelines/img/
 - [CHANGELOG.md](CHANGELOG.md): what changed
 - [LICENSE](LICENSE): MIT, for code and tokens

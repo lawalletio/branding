@@ -55,5 +55,6 @@ Or reference files directly: `https://raw.githubusercontent.com/lawalletio/brand
 - Every new file gets a line in `llms.txt`; every user-visible change a line in `CHANGELOG.md`.
 - Guidelines are written as rules in the present tense, with a status (final, carried, measured, open). Do not write rules the maintainers have not decided: mark them **open**.
 - `components/components.css` and `components/index.html` are one unit: a class used in one exists in the other.
-- No build tools, no dependencies. Python standard library and a browser are enough for everything here.
+- No build tools. The Python standard library is enough for the checks and the token build; `social/render.sh` needs Chrome, and `scripts/artwork/build_artwork.py` (which redraws the pictures in `guidelines/img/`) needs Chrome and Pillow.
+- Do not edit a picture in `guidelines/img/` by hand: change its function in `scripts/artwork/build_artwork.py` and run it for that picture.
 - How to add a guideline, an asset type or animations: [`CONTRIBUTING.md`](CONTRIBUTING.md).

@@ -114,7 +114,7 @@ Not here yet: animation files, CMYK and Pantone values, native Android and iOS t
 python3 scripts/build_tokens.py
 ```
 
-That regenerates the files in `tokens/` and the front matter of `DESIGN.md`. See [`CONTRIBUTING.md`](CONTRIBUTING.md) for adding guidelines, assets, formats and animations.
+That regenerates the files in `tokens/` and the front matter of `DESIGN.md`. The pictures in the guidelines are drawn by `python3 scripts/artwork/build_artwork.py` (needs Chrome and Pillow). See [`CONTRIBUTING.md`](CONTRIBUTING.md) for adding guidelines, assets, formats and animations.
 
 ## Licence
 

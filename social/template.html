@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LaWallet social post</title>
+<!--
+  One template for every LaWallet post. Open it in a browser with query parameters, or render it with ./render.sh.
+
+    format   post (1080x1350, default) | square (1080x1080) | story (1080x1920) | wide (1600x900) | og (1200x630)
+    tone     ln (default) | btc | usdt | bank
+    eyebrow  the mono label above the headline, e.g. "nfc cards"
+    head     the headline; use | for a line break, e.g. "Tap.|Paid."
+    size     headline size as a percentage of the short side (default 14; long lines need 10 to 12)
+    symbol   the watermark behind the text (default: the tone's own). Any name in symbols/svg, or "none"
+    footer   bottom-left line (default lawallet.io)
+
+  Rules it applies: guidelines/social-media.md. The symbol sprite below is a copy of symbols/svg.
+-->
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<style>
+html,body{margin:0;background:var(--lw-color-night)}
+.post{--u:calc(var(--short) / 100);--m:calc(var(--short) / 12);--safe:0px;position:relative;overflow:hidden;width:var(--w);height:var(--h);
+  background:var(--lw-color-night);color:var(--lw-color-text);font-family:var(--lw-font-sans)}
+/* the backdrop: a dome of the tone from above and a softer pool low on one side, as on the wallet's home screen */
+.post::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(calc(var(--u) * 85) circle at var(--lw-tone-pool-x) 66%,rgb(var(--lw-tone-pool-rgb) / var(--lw-tone-pool-alpha)),rgb(var(--lw-tone-pool-rgb) / calc(var(--lw-tone-pool-alpha) * .35)) 55%,transparent),
+  radial-gradient(calc(var(--u) * 105) circle at 50% 20%,rgb(var(--lw-tone-rgb) / var(--lw-tone-dome-alpha)),rgb(var(--lw-tone-rgb) / calc(var(--lw-tone-dome-alpha) * .35)) 55%,transparent)}
+.post>*{position:absolute}
+.mark{right:calc(var(--u) * -22);bottom:-10%;width:calc(var(--u) * 84);height:calc(var(--u) * 84);fill:currentColor;color:var(--accent);opacity:.1;transform:rotate(var(--tilt))}
+.logo{left:var(--m);top:calc(var(--m) * .8 + var(--safe));height:calc(var(--u) * 5.78)}
+.eyebrow{left:var(--m);top:calc(31% + var(--safe) * .2);margin:0;font:500 calc(var(--u) * 2.8)/1 var(--lw-font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.eyebrow span{opacity:.45}
+.head{left:var(--m);right:var(--m);top:calc(31% + var(--safe) * .2 + var(--u) * 6);margin:0;font:800 calc(var(--u) * var(--size))/.93 var(--lw-font-sans);letter-spacing:-.04em}
+.footer{left:var(--m);bottom:calc(var(--m) * .8 + var(--safe));margin:0;font:400 calc(var(--u) * 2.6)/1 var(--lw-font-mono);color:var(--lw-color-text-2)}
+.post{--accent:var(--lw-tone);--tilt:-10deg}
+.post[data-tone="btc"]{--tilt:0deg}.post[data-tone="usdt"]{--tilt:-8deg}
+.post[data-tone="bank"]{--accent:var(--lw-tone-light);--tilt:-8deg}
+.post[data-format="story"]{--safe:250px}
+.post[data-format="wide"] .eyebrow,.post[data-format="og"] .eyebrow{top:34%}
+.post[data-format="wide"] .head,.post[data-format="og"] .head{top:calc(34% + var(--u) * 6)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="s-address" viewBox="0 0 100 100"><g transform="translate(2 2) scale(4)" style="fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></g></symbol>
+<symbol id="s-bank" viewBox="0 0 100 100"><path d="M50 8 92 31v9H8v-9zM18 46h12v28H18zM44 46h12v28H44zM70 46h12v28H70zM8 80h84v11H8z"/></symbol>
+<symbol id="s-bitcoin" viewBox="0 0 100 100"><g transform="translate(4 0) rotate(14 50 50)"><g fill="none" stroke="currentColor" stroke-width="13"><path d="M33 18V82"/><path d="M16 24.5H56a12 12 0 0 1 0 24H33"/><path d="M33 48.5H60a13.5 13.5 0 0 1 0 27H16"/></g><path fill="currentColor" d="M37 3h8v16h-8zM53 3h8v16h-8zM37 81h8v16h-8zM53 81h8v16h-8z"/></g></symbol>
+<symbol id="s-dollars" viewBox="0 0 100 100"><path transform="translate(0 9.5) scale(.9009)" fill-rule="evenodd" d="M24.4825 0.862305H88.0496C89.5663 0.862305 90.9675 1.64827 91.7239 2.92338L110.244 34.1419C111.204 35.7609 110.919 37.8043 109.549 39.1171L58.5729 87.9703C56.9216 89.5528 54.2652 89.5528 52.6139 87.9703L1.70699 39.1831C0.305262 37.8398 0.0427812 35.7367 1.07354 34.1077L20.8696 2.82322C21.6406 1.60483 23.0087 0.862305 24.4825 0.862305ZM79.8419 14.8003V23.5597H61.7343V29.6329C74.4518 30.2819 83.9934 32.9475 84.0642 36.1425L84.0638 42.803C83.993 45.998 74.4518 48.6635 61.7343 49.3125V64.2168H49.7105V49.3125C36.9929 48.6635 27.4513 45.998 27.3805 42.803L27.381 36.1425C27.4517 32.9475 36.9929 30.2819 49.7105 29.6329V23.5597H31.6028V14.8003H79.8419ZM55.7224 44.7367C69.2943 44.7367 80.6382 42.4827 83.4143 39.4727C81.0601 36.9202 72.5448 34.9114 61.7343 34.3597V40.7183C59.7966 40.8172 57.7852 40.8693 55.7224 40.8693C53.6595 40.8693 51.6481 40.8172 49.7105 40.7183V34.3597C38.8999 34.9114 30.3846 36.9202 28.0304 39.4727C30.8066 42.4827 42.1504 44.7367 55.7224 44.7367Z"/></symbol>
+<symbol id="s-halving" viewBox="0 0 100 100"><path d="M46 8a42 42 0 0 0 0 84z"/><path fill-rule="evenodd" d="M54 8a42 42 0 0 1 0 84zM64 19.6v60.8a32 32 0 0 0 0-60.8z"/></symbol>
+<symbol id="s-keys" viewBox="0 0 100 100"><path fill-rule="evenodd" d="M30 26a24 24 0 1 0 0 48 24 24 0 0 0 0-48zm0 14a10 10 0 1 1 0 20 10 10 0 0 1 0-20z"/><path d="M52 44H94V72H82V56H76V68H64V56H52Z"/></symbol>
+<symbol id="s-lightning" viewBox="0 0 100 100"><path d="M58 3 13 57h30l-5 40 49-56H56z"/></symbol>
+<symbol id="s-onchain" viewBox="0 0 100 100"><rect x="2" y="37" width="26" height="26" rx="5"/><rect x="37" y="37" width="26" height="26" rx="5"/><rect x="72" y="37" width="26" height="26" rx="5"/><path d="M27 46h11v8H27zM62 46h11v8H62z"/></symbol>
+<symbol id="s-sat" viewBox="0 0 100 100"><path transform="rotate(14 50 50)" d="M46 2.8h8v14h-8zM20 27h60v8.2H20zM20 45.9h60v8.2H20zM20 64.8h60v8.2H20zM46 83.2h8v14h-8z"/></symbol>
+<symbol id="s-scan" viewBox="0 0 100 100"><rect x="8" y="8" width="30" height="11" rx="5.5"/><rect x="8" y="8" width="11" height="30" rx="5.5"/><rect x="62" y="8" width="30" height="11" rx="5.5"/><rect x="81" y="8" width="11" height="30" rx="5.5"/><rect x="8" y="81" width="30" height="11" rx="5.5"/><rect x="8" y="62" width="11" height="30" rx="5.5"/><rect x="62" y="81" width="30" height="11" rx="5.5"/><rect x="81" y="62" width="11" height="30" rx="5.5"/><rect x="35" y="35" width="30" height="30" rx="8"/></symbol>
+<symbol id="s-server" viewBox="0 0 100 100"><path fill-rule="evenodd" d="M20 12h60a8 8 0 0 1 8 8v20a8 8 0 0 1-8 8H20a8 8 0 0 1-8-8V20a8 8 0 0 1 8-8zm8 12a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM20 52h60a8 8 0 0 1 8 8v20a8 8 0 0 1-8 8H20a8 8 0 0 1-8-8V60a8 8 0 0 1 8-8zm8 12a6 6 0 1 0 0 12 6 6 0 0 0 0-12z"/></symbol>
+<symbol id="s-swap" viewBox="0 0 100 100"><path style="fill:var(--a,currentColor)" d="M10 26h50V12l30 19-30 19V36H10z"/><path style="fill:var(--b,currentColor)" d="M90 64H40V50L10 69l30 19V74h50z"/></symbol>
+<symbol id="s-tap" viewBox="0 0 100 100"><g style="fill:none;stroke:currentColor;stroke-width:11;stroke-linecap:round"><path d="M34 36a22 22 0 0 1 0 28"/><path d="M52 24a40 40 0 0 1 0 52"/><path d="M70 12a58 58 0 0 1 0 76"/></g><circle cx="17" cy="50" r="7"/></symbol>
+</defs></svg>
+<div class="post" id="post">
+  <svg class="mark" id="mark"><use id="markuse"/></svg>
+  <img class="logo" src="../logo/svg/lawallet-logo-on-dark.svg" alt="LaWallet">
+  <p class="eyebrow"><span>//</span> <b id="eyebrow" style="font-weight:inherit"></b></p>
+  <h1 class="head" id="head"></h1>
+  <p class="footer" id="footer"></p>
+</div>
+<script>
+const q = new URLSearchParams(location.search), post = document.getElementById('post');
+const FORMATS = {post: [1080, 1350], square: [1080, 1080], story: [1080, 1920], wide: [1600, 900], og: [1200, 630]};
+const SYMBOL = {ln: 'lightning', btc: 'bitcoin', usdt: 'dollars', bank: 'bank'};
+const format = FORMATS[q.get('format')] ? q.get('format') : 'post', tone = SYMBOL[q.get('tone')] ? q.get('tone') : 'ln';
+const [w, h] = FORMATS[format], symbol = q.get('symbol') || SYMBOL[tone];
+post.dataset.format = format; post.dataset.tone = tone;
+post.style.cssText = `--w:${w}px;--h:${h}px;--short:${Math.min(w, h)}px;--size:${parseFloat(q.get('size')) || 14}`;
+document.getElementById('eyebrow').textContent = q.get('eyebrow') || 'lightning';
+document.getElementById('head').innerHTML = (q.get('head') || 'Sats in|a second.').split('|').map(l => l.replace(/[&<>]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;'}[c]))).join('<br>');
+document.getElementById('footer').textContent = q.get('footer') || 'lawallet.io';
+if (symbol === 'none' || !document.getElementById('s-' + symbol)) document.getElementById('mark').remove();
+else document.getElementById('markuse').setAttribute('href', '#s-' + symbol);
+if (!q.get('eyebrow') && q.has('eyebrow')) document.querySelector('.eyebrow').remove();
+</script>
+</body>
+</html>

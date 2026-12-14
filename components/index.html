@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LaWallet components</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="../logo/favicon.svg">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="components.css">
+</head>
+<body data-tone="ln">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="upl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m7 7 10 10M17 7v10H7"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="at" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></symbol>
+<symbol id="scan" viewBox="0 0 24 24"><path d="M17 12v4a1 1 0 0 1-1 1h-4M17 3h2a2 2 0 0 1 2 2v2M17 8V7M21 17v2a2 2 0 0 1-2 2h-2M3 7V5a2 2 0 0 1 2-2h2M7 17h.01M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="7" width="5" height="5" rx="1"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+<symbol id="warn" viewBox="0 0 24 24"><path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3M12 9v4M12 17h.01"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><polygon points="12,2.5 14.9,8.6 21.5,9.5 16.7,14.1 17.9,20.7 12,17.5 6.1,20.7 7.3,14.1 2.5,9.5 9.1,8.6"/></symbol>
+<symbol id="cam" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+<symbol id="edit" viewBox="0 0 24 24"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5zM15 5l4 4"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+<symbol id="zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></symbol>
+</defs></svg>
+<div id="toasts" role="status" aria-live="polite"></div>
+<main>
+<header>
+  <div><p class="eyebrow">// LaWallet · components</p><h1>Hover, press, tab.</h1>
+  <p class="lead">Every state and motion here is real. Use the mouse, then try <kbd>Tab</kbd> to see the focus ring. The network switch recolours the whole page.</p></div>
+  <div class="seg" role="radiogroup" aria-label="Network" style="width:320px"><span class="pill"></span>
+    <button role="radio" data-tone="btc" aria-checked="false">Onchain</button><button role="radio" data-tone="ln" aria-checked="true">Lightning</button><button role="radio" data-tone="usdt" aria-checked="false">USDT</button></div>
+</header>
+<div class="grid">
+
+<section class="card sheet">
+  <div class="art" aria-hidden="true">
+    <svg class="ill i-btc" viewBox="0 0 100 100"><defs><linearGradient id="ig-btc" gradientUnits="userSpaceOnUse" x1="8" y1="0" x2="92" y2="100"><stop stop-color="#FFD79A"/><stop offset=".5" stop-color="#F7931A"/><stop offset="1" stop-color="#9A4E00"/></linearGradient></defs><g transform="translate(4 0) rotate(14 50 50)"><g fill="none" stroke="url(#ig-btc)" stroke-width="13"><path d="M33 18V82"/><path d="M16 24.5H56a12 12 0 0 1 0 24H33"/><path d="M33 48.5H60a13.5 13.5 0 0 1 0 27H16"/></g><path fill="url(#ig-btc)" d="M37 3h8v16h-8zM53 3h8v16h-8zM37 81h8v16h-8zM53 81h8v16h-8z"/></g></svg>
+    <svg class="ill i-ln" viewBox="0 0 100 100"><defs><linearGradient id="ig-ln" gradientUnits="userSpaceOnUse" x1="8" y1="0" x2="92" y2="100"><stop stop-color="#C2D8FF"/><stop offset=".5" stop-color="#4C8DFF"/><stop offset="1" stop-color="#1B4FB8"/></linearGradient></defs><path fill="url(#ig-ln)" d="M58 3 13 57h30l-5 40 49-56H56z"/></svg>
+    <svg class="ill i-usdt" viewBox="0 0 100 100"><defs><linearGradient id="ig-usdt" gradientUnits="userSpaceOnUse" x1="8" y1="0" x2="92" y2="100"><stop stop-color="#9FE3DC"/><stop offset=".5" stop-color="#009393"/><stop offset="1" stop-color="#005A5A"/></linearGradient></defs><path fill="url(#ig-usdt)" transform="translate(0 9.5) scale(.9009)" fill-rule="evenodd" d="M24.4825 0.862305H88.0496C89.5663 0.862305 90.9675 1.64827 91.7239 2.92338L110.244 34.1419C111.204 35.7609 110.919 37.8043 109.549 39.1171L58.5729 87.9703C56.9216 89.5528 54.2652 89.5528 52.6139 87.9703L1.70699 39.1831C0.305262 37.8398 0.0427812 35.7367 1.07354 34.1077L20.8696 2.82322C21.6406 1.60483 23.0087 0.862305 24.4825 0.862305ZM79.8419 14.8003V23.5597H61.7343V29.6329C74.4518 30.2819 83.9934 32.9475 84.0642 36.1425L84.0638 42.803C83.993 45.998 74.4518 48.6635 61.7343 49.3125V64.2168H49.7105V49.3125C36.9929 48.6635 27.4513 45.998 27.3805 42.803L27.381 36.1425C27.4517 32.9475 36.9929 30.2819 49.7105 29.6329V23.5597H31.6028V14.8003H79.8419ZM55.7224 44.7367C69.2943 44.7367 80.6382 42.4827 83.4143 39.4727C81.0601 36.9202 72.5448 34.9114 61.7343 34.3597V40.7183C59.7966 40.8172 57.7852 40.8693 55.7224 40.8693C53.6595 40.8693 51.6481 40.8172 49.7105 40.7183V34.3597C38.8999 34.9114 30.3846 36.9202 28.0304 39.4727C30.8066 42.4827 42.1504 44.7367 55.7224 44.7367Z"/></svg></div>
+  <div class="top">Send <button class="btn glass icon sm" aria-label="Close"><svg class="ic"><use href="#x"/></svg></button></div>
+  <div class="amount">21,000</div><p>sats · ≈ $ 20.19</p>
+  <label class="field" id="to"><div class="box"><svg class="ic"><use href="#at"/></svg><input placeholder="Address or invoice" value="ana@lawallet.io" autocomplete="off" spellcheck="false" aria-label="Recipient"><svg class="ic end ok"><use href="#check"/></svg><svg class="ic end no"><use href="#x"/></svg></div><span class="msg"></span></label>
+  <div class="kv">Network fee <b>12 sats</b></div>
+  <div class="kv">Arrives <b>in a second</b></div>
+  <div class="kv">Save contact <button class="toggle" role="switch" aria-checked="true" aria-label="Save contact"></button></div>
+  <div class="actions"><button class="btn glass lg" id="cancel">Cancel</button><button class="btn primary lg" id="send"><svg class="ic"><use href="#up"/></svg><span class="spin"></span>Send 21,000 sats</button></div>
+</section>
+
+<section class="card side">
+  <h2>buttons</h2><p class="note">Hover brightens and the button stays in place. Press scales to 96%. Click Send to see loading: the button is disabled until it finishes.</p>
+  <div class="row"><button class="btn primary" data-load><svg class="ic"><use href="#up"/></svg><span class="spin"></span>Send</button>
+    <button class="btn glass"><svg class="ic"><use href="#down"/></svg>Receive</button>
+    <button class="btn outline"><svg class="ic"><use href="#copy"/></svg>Copy</button>
+    <button class="btn text">Cancel</button>
+    <button class="btn danger" data-fail><svg class="ic"><use href="#x"/></svg><span class="spin"></span>Delete</button>
+    <button class="btn glass icon" aria-label="Scan"><svg class="ic"><use href="#scan"/></svg></button></div>
+  <div class="row"><button class="btn primary" disabled><svg class="ic"><use href="#up"/></svg>Send</button><button class="btn glass" disabled><svg class="ic"><use href="#down"/></svg>Receive</button><button class="btn outline" disabled><svg class="ic"><use href="#copy"/></svg>Copy</button><button class="btn text" disabled>Cancel</button><span class="note" style="margin:0">disabled</span></div>
+  <div class="row" style="margin-top:28px;align-items:flex-end"><button class="btn primary lg"><svg class="ic"><use href="#zap"/></svg>Pay invoice</button><button class="btn primary"><svg class="ic"><use href="#zap"/></svg>Pay invoice</button><button class="btn primary sm"><svg class="ic"><use href="#zap"/></svg>Pay invoice</button><span class="note" style="margin:0">56 · 46 · 34</span></div>
+</section>
+
+<section class="card">
+  <h2>text field</h2><p class="note">Focus the field to see your contacts, then type a name or address to filter. Any address is checked as you type: <code>name@domain</code> passes, anything else with an @ fails.</p>
+  <div class="field combo sug" id="demo"><label for="rcp">Recipient</label><div class="box"><svg class="ic"><use href="#at"/></svg><input id="rcp" placeholder="Address or invoice" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="sugl" aria-expanded="false"><svg class="ic end ok"><use href="#check"/></svg><svg class="ic end no"><use href="#x"/></svg></div>
+    <div class="menu" id="sugl" role="listbox" aria-label="Contacts">
+      <button role="option" id="sg0" data-n="ana" data-v="ana@lawallet.io"><span class="av" style="background:linear-gradient(135deg,#82AFFF,#009393)">A</span><span><b>Ana</b><small>ana@lawallet.io</small></span></button>
+      <button role="option" id="sg1" data-n="juan" data-v="juan@lacrypta.ar"><span class="av" style="background:linear-gradient(135deg,#F7931A,#EF4444)">J</span><span><b>Juan</b><small>juan@lacrypta.ar</small></span></button>
+      <button role="option" id="sg2" data-n="marta" data-v="marta@lawallet.io"><span class="av" style="background:linear-gradient(135deg,#937AFF,#4C8DFF)">M</span><span><b>Marta</b><small>marta@lawallet.io</small></span></button>
+      <button role="option" id="sg3" data-n="shop" data-v="shop@lawallet.io"><span class="av" style="background:linear-gradient(135deg,#9BE88A,#009393)">S</span><span><b>Shop</b><small>shop@lawallet.io</small></span></button></div>
+    <span class="msg">Lightning address, bitcoin address or invoice</span></div>
+  <label class="field"><label>Memo</label><div class="box"><input value="Locked while sending" disabled aria-label="Memo"></div><span class="msg"></span></label>
+</section>
+
+<section class="card">
+  <h2>toggle · address chip</h2><p class="note">The thumb stretches while pressed. Click the chip to copy.</p>
+  <div class="row"><button class="toggle" role="switch" aria-checked="false" aria-label="Notifications"></button><button class="toggle" role="switch" aria-checked="true" aria-label="Hide balance"></button>
+    <button class="chip" style="margin-left:auto"><small>lightning address</small><span>ana@lawallet.io<svg class="ic cp"><use href="#copy"/></svg><svg class="ic ok"><use href="#check"/></svg></span></button></div>
+  <h2 style="margin-top:28px">toast</h2><p class="note">Drops from the top, leaves after 3 seconds.</p>
+  <div class="row"><button class="btn glass sm" id="tok">Show success</button><button class="btn glass sm" id="tbad">Show error</button></div>
+</section>
+
+<section class="card wide">
+  <h2>wallet deck</h2><p class="note">The cards behind the balance in the Android wallet. Tap one to make it primary: it lights up in the page tone and the others step back.</p>
+  <div class="deck" role="radiogroup" aria-label="Wallets">
+    <button class="wcard" role="radio" aria-checked="true" style="--a:#9BE88A;--ag:155 232 138" data-sats="147714"><i>LN</i><b>Daily<small>LNCurl</small></b><em>147,714</em></button>
+    <button class="wcard" role="radio" aria-checked="false" style="--a:#937AFF;--ag:147 122 255" data-sats="261058"><i>N</i><b>Node<small>NWC</small></b><em>261,058</em></button>
+    <button class="wcard" role="radio" aria-checked="false" style="--a:#fff;--ag:163 163 163" data-sats="4155"><i>S</i><b>Shop<small>Plugin</small></b><em>4,155</em></button>
+    <button class="wcard add" id="addw"><i><svg class="ic"><use href="#plus"/></svg></i><b>Add wallet</b></button>
+  </div>
+  <div class="wtotal"><span>In use <b id="inuse">147,714</b>sats</span><span>Total <b>412,927</b>sats</span></div>
+</section>
+
+<section class="card wide">
+  <h2>profile</h2><p class="note">Yours on the left: hover the photo and click to upload a new one, or press Edit profile to change the photo, the cover, the name and the bio. Pick a file or drop an image on the photo or the cover. Nothing is uploaded, the preview stays in this page. On the right, how a visitor sees someone else.</p>
+  <div class="pfs">
+    <article class="pf" id="pf" aria-label="Your profile">
+      <div class="pf-cover" data-slot="cover"><div class="tools"><button class="btn glass sm eo" data-pick="cover"><svg class="ic"><use href="#cam"/></svg>Change cover</button><button class="btn glass icon sm eo" data-clear="cover" aria-label="Remove cover" hidden><svg class="ic"><use href="#x"/></svg></button></div></div>
+      <div class="pf-head"><div class="pf-av" data-slot="av"><div class="pf-pic"><span>A</span></div><button class="pf-cam" data-pick="av" aria-label="Upload photo"><svg class="ic"><use href="#upl"/></svg></button><button class="btn glass icon rm eo" data-clear="av" aria-label="Remove photo" hidden><svg class="ic"><use href="#x"/></svg></button></div>
+        <div class="pf-act"><button class="btn glass sm vo" id="pfedit"><svg class="ic"><use href="#edit"/></svg>Edit profile</button><button class="btn text sm eo" id="pfcancel">Cancel</button><button class="btn primary sm eo" id="pfsave">Save</button></div></div>
+      <div class="pf-body"><input class="pf-name" value="Ana Gómez" maxlength="40" readonly tabindex="-1" aria-label="Name" autocomplete="off" spellcheck="false">
+        <span class="pf-addr"><svg class="ic"><use href="#at"/></svg>ana@lawallet.io</span>
+        <textarea class="pf-bio" rows="3" maxlength="160" readonly tabindex="-1" aria-label="Bio">Paying for coffee in sats since 2021. I run a small bakery in Buenos Aires and take Lightning at the counter.</textarea><span class="pf-count"></span>
+        <div class="pf-stats"><span><b>128</b>payments</span><span><b>12</b>contacts</span><span><b>Mar 2024</b>joined</span></div></div>
+      <input type="file" id="pffile" accept="image/png,image/jpeg,image/gif,image/webp" hidden>
+    </article>
+    <article class="pf" aria-label="Juan's profile" style="--c:#F7931A;--g:247 147 26;--l:#FFB547">
+      <div class="pf-cover"></div>
+      <div class="pf-head"><div class="pf-av"><div class="pf-pic" style="background:linear-gradient(135deg,#F7931A,#EF4444)"><span>J</span></div></div>
+        <div class="pf-act"><button class="btn glass sm" id="pfadd" aria-pressed="false"><svg class="ic"><use href="#plus"/></svg><span>Add contact</span></button><button class="btn primary sm" id="pfpay"><i class="spin"></i><svg class="ic"><use href="#zap"/></svg>Pay</button></div></div>
+      <div class="pf-body"><h3 class="pf-name">Juan Pérez</h3>
+        <span class="pf-addr"><svg class="ic"><use href="#at"/></svg>juan@lacrypta.ar</span>
+        <p class="pf-bio">Bitcoin meetups every Thursday. Ask me about running your own node.</p>
+        <div class="pf-stats"><span><b>342</b>payments</span><span><b>57</b>contacts</span><span><b>Jan 2023</b>joined</span></div></div>
+    </article>
+  </div>
+</section>
+
+<section class="card">
+  <h2>progress</h2><p class="note">A bar, a ring and steps, all driven by the same number. Press the button to confirm a payment.</p>
+  <div class="row" style="gap:22px;flex-wrap:nowrap"><div class="ring" id="ring"><svg viewBox="0 0 76 76"><circle cx="38" cy="38" r="32"/><circle cx="38" cy="38" r="32"/></svg><b>0%</b></div>
+    <div style="flex:1"><div class="prow"><span>Confirmations</span><b id="conf">0 of 6</b></div><div class="prog" id="bar" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><i></i></div></div></div>
+  <ol class="steps" id="steps" style="margin-top:26px"><li class="now">Sent</li><li>In mempool</li><li>Confirming</li><li>Final</li></ol>
+  <div class="row" style="margin-top:22px"><button class="btn primary sm" id="simulate">Confirm payment</button><button class="btn text sm" id="resetp">Reset</button></div>
+  <div class="sep"></div>
+  <div class="prow"><span>Finding a route…</span><b class="sub" style="font-weight:400">no end known</b></div><div class="prog ind"><i></i></div>
+</section>
+
+<section class="card">
+  <h2>tabs · accordion</h2><p class="note">The line slides to the tab. Sections open with their height.</p>
+  <div class="tabs" role="tablist"><button role="tab" aria-selected="true">Activity</button><button role="tab" aria-selected="false">Cards</button><button role="tab" aria-selected="false">Contacts</button><span class="ink"></span></div>
+  <div class="pane on">Three payments today. The last one came from ana@lawallet.io a moment ago.</div>
+  <div class="pane">Two NFC cards are paired. One has a daily limit of 50,000 sats.</div>
+  <div class="pane">Twelve saved contacts, each with a Lightning address.</div>
+  <div style="margin-top:14px">
+    <div class="acc"><button class="acc-h" aria-expanded="true">What is a Lightning address?<svg class="ic"><use href="#chev"/></svg></button><div class="acc-b"><div><p>An address that looks like an email. Anyone can pay it from any Lightning wallet.</p></div></div></div>
+    <div class="acc"><button class="acc-h" aria-expanded="false">Where are my keys kept?<svg class="ic"><use href="#chev"/></svg></button><div class="acc-b"><div><p>On this phone, on your LaWallet instance, or both. Each wallet card shows which.</p></div></div></div>
+    <div class="acc"><button class="acc-h" aria-expanded="false">Can I host it myself?<svg class="ic"><use href="#chev"/></svg></button><div class="acc-b"><div><p>Yes. LaWallet is open source and runs on your own domain.</p></div></div></div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>checkbox · radio · slider · menu</h2><p class="note">The tick draws itself, the chosen fee lights up, the thumb grows a halo.</p>
+  <div class="stack"><label class="check"><input type="checkbox" checked><span class="bx"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Hide balance on open</label>
+    <label class="check"><input type="checkbox"><span class="bx"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Ask for PIN before sending</label></div>
+  <div class="rgroup" role="radiogroup" aria-label="Fee" style="margin-top:22px">
+    <label class="rcard"><input type="radio" name="fee"><b>Slow</b><small>~1 hour · 4 sats</small></label>
+    <label class="rcard"><input type="radio" name="fee" checked><b>Normal</b><small>~10 min · 12 sats</small></label>
+    <label class="rcard"><input type="radio" name="fee"><b>Fast</b><small>next block · 31 sats</small></label></div>
+  <div class="prow" style="margin:24px 0 2px"><span>Daily card limit</span><b id="limit">35,000 sats</b></div>
+  <input class="slider" id="slider" type="range" min="0" max="100000" step="1000" value="35000" aria-label="Daily card limit">
+  <div class="row" style="margin-top:18px"><div class="dd" id="dd"><button class="btn glass" aria-haspopup="menu" aria-expanded="false"><span id="ddv">SAT</span><svg class="ic chv"><use href="#chev"/></svg></button>
+    <div class="menu" role="menu"><button role="menuitemradio" aria-checked="true" data-v="SAT"><svg class="ic"><use href="#check"/></svg>Sats<small>SAT</small></button><button role="menuitemradio" aria-checked="false" data-v="USD"><svg class="ic"><use href="#check"/></svg>US dollar<small>USD</small></button><button role="menuitemradio" aria-checked="false" data-v="ARS"><svg class="ic"><use href="#check"/></svg>Argentine peso<small>ARS</small></button></div></div>
+    <span class="sub">Display currency</span></div>
+</section>
+
+<section class="card">
+  <h2>alert · badge · avatar · skeleton · tooltip</h2><p class="note">Hover the avatars and the round button. Press Load to swap the placeholders for rows.</p>
+  <div class="stack"><div class="alert"><svg class="ic"><use href="#info"/></svg><div><b>Backup your wallet</b><span>Write down the 12 words before you add funds.</span></div></div>
+    <div class="alert warn"><svg class="ic"><use href="#warn"/></svg><div><b>Low fee balance</b><span>2 USDT transfers left. Top up to keep sending.</span></div></div></div>
+  <div class="row" style="margin-top:20px"><span class="badge ok">Confirmed</span><span class="badge tone"><i class="dot"></i>Pending</span><span class="badge bad">Failed</span><span class="badge">NWC</span><span class="badge solid">New</span></div>
+  <div class="row" style="margin-top:20px"><div class="avs"><span class="av" style="background:linear-gradient(135deg,#82AFFF,#009393)">A</span><span class="av" style="background:linear-gradient(135deg,#F7931A,#EF4444)">M</span><span class="av" style="background:linear-gradient(135deg,#937AFF,#4C8DFF)">J</span><span class="av" style="background:#262626;font-size:12px">+9</span></div>
+    <button class="btn glass icon" data-tip="Scan a code" aria-label="Scan a code"><svg class="ic"><use href="#scan"/></svg></button>
+    <button class="btn glass sm" id="load" style="margin-left:auto">Load</button></div>
+  <div id="skel" style="margin-top:12px"><div class="skrow"><i class="sk"></i><div style="flex:1"><i class="sk" style="display:block;width:46%;height:13px"></i><i class="sk" style="display:block;width:28%;height:11px;margin-top:7px"></i></div><i class="sk" style="width:64px;height:14px"></i></div>
+    <div class="skrow"><i class="sk"></i><div style="flex:1"><i class="sk" style="display:block;width:34%;height:13px"></i><i class="sk" style="display:block;width:40%;height:11px;margin-top:7px"></i></div><i class="sk" style="width:48px;height:14px"></i></div></div>
+</section>
+
+<section class="card">
+  <h2>popover · hover card · context menu · menubar</h2><p class="note">Each one scales in from where it was opened and fades back out. Right-click the dashed area.</p>
+  <div class="row"><div class="menubar" role="menubar">
+      <div class="dd"><button aria-haspopup="menu">Wallet</button><div class="menu" role="menu"><button role="menuitem">New wallet<kbd>N</kbd></button><button role="menuitem">Import<kbd>I</kbd></button><hr><button role="menuitem">Lock<kbd>L</kbd></button></div></div>
+      <div class="dd"><button aria-haspopup="menu">View</button><div class="menu" role="menu"><button role="menuitem">Hide balance</button><button role="menuitem">Show in dollars</button></div></div>
+      <div class="dd"><button aria-haspopup="menu">Help</button><div class="menu" role="menu"><button role="menuitem">Docs</button><button role="menuitem">Report a problem</button></div></div></div>
+    <div class="dd"><button class="btn glass sm" aria-haspopup="dialog">Fee details</button><div class="menu panel"><b>Network fee</b>12 sats for a Lightning payment of 21,000 sats. Onchain fees change with demand.</div></div></div>
+  <p style="margin:22px 0;font-size:15px;color:var(--t2)">Last payment came from <span class="hc" tabindex="0">ana@lawallet.io<span class="hcard"><span class="av" style="flex:none;background:linear-gradient(135deg,#82AFFF,#009393)">A</span><span><b>Ana</b><small>Lightning address · 12 payments<br>Saved in contacts since March</small></span></span></span>, hover the address.</p>
+  <div class="ctx" id="ctx">Right-click here</div>
+</section>
+
+<section class="card">
+  <h2>toggle group · pagination · breadcrumb · textarea · combobox</h2><p class="note">Pressed toggles keep their tone. Type in the contact box to filter.</p>
+  <nav class="crumb" aria-label="Breadcrumb"><a href="#">Settings</a><svg class="ic"><use href="#chev"/></svg><a href="#">Wallets</a><svg class="ic"><use href="#chev"/></svg><b>Node</b></nav>
+  <div class="row" style="margin-top:18px"><div class="tg" role="group" aria-label="Unit"><button aria-pressed="true">SAT</button><button aria-pressed="false">BTC</button><button aria-pressed="false">USD</button></div>
+    <button class="tgl" aria-pressed="false" aria-label="Favourite"><svg class="ic"><use href="#star"/></svg></button>
+    <div class="pg" id="pg" style="margin-left:auto" role="navigation" aria-label="Pages"></div></div>
+  <div class="row" style="margin-top:18px;align-items:flex-start;flex-wrap:nowrap">
+    <label class="field" style="flex:1"><label>Note</label><div class="box ta"><textarea id="memo" maxlength="80" placeholder="What is it for?" aria-label="Note"></textarea></div><span class="msg" id="memoc">0 of 80</span></label>
+    <div class="field combo" style="flex:1"><label>Contact</label><div class="box"><svg class="ic"><use href="#at"/></svg><input id="cq" placeholder="Search contacts" autocomplete="off" aria-label="Contact"></div>
+      <div class="menu" id="cl" style="left:0"><button>ana@lawallet.io</button><button>juan@lacrypta.ar</button><button>marta@lawallet.io</button><button>shop@lawallet.io</button><div class="none" hidden>No contact matches</div></div></div></div>
+</section>
+
+<section class="card">
+  <h2>table · scroll area</h2><p class="note">The header stays while the rows scroll. Rows light up under the pointer.</p>
+  <div class="scroll" tabindex="0"><table><thead><tr><th>When</th><th>What</th><th>Network</th><th>Sats</th></tr></thead><tbody>
+    <tr><td>Just now</td><td>ana@lawallet.io</td><td><span class="badge tone">Lightning</span></td><td class="in">+2,100</td></tr>
+    <tr><td>2h ago</td><td>Coffee</td><td><span class="badge tone">Lightning</span></td><td>−350</td></tr>
+    <tr><td>Yesterday</td><td>Savings</td><td><span class="badge">Onchain</span></td><td class="in">+500,000</td></tr>
+    <tr><td>Yesterday</td><td>bc1q…7x4k</td><td><span class="badge">Onchain</span></td><td>−21,000</td></tr>
+    <tr><td>Mon</td><td>Rent</td><td><span class="badge">USDT</span></td><td>−120.00</td></tr>
+    <tr><td>Mon</td><td>juan@lacrypta.ar</td><td><span class="badge tone">Lightning</span></td><td class="in">+10,000</td></tr>
+    <tr><td>Sun</td><td>Card · Bar</td><td><span class="badge tone">Lightning</span></td><td>−8,400</td></tr></tbody></table></div>
+</section>
+
+<section class="card">
+  <h2>calendar</h2><p class="note">Pick a day. Changing month slides the grid in.</p>
+  <div class="cal" id="cal"><header><button class="btn glass icon sm" id="cprev" aria-label="Previous month"><svg class="ic" style="transform:rotate(180deg)"><use href="#chev"/></svg></button><span id="cmonth"></span><button class="btn glass icon sm" id="cnext" aria-label="Next month"><svg class="ic"><use href="#chev"/></svg></button></header>
+    <div class="g"><small>Su</small><small>Mo</small><small>Tu</small><small>We</small><small>Th</small><small>Fr</small><small>Sa</small></div><div class="g days" id="cdays"></div></div>
+</section>
+
+<section class="card wide">
+  <h2>carousel · resizable</h2><p class="note">Swipe, scroll or use the arrows. Drag the grip between the two panes.</p>
+  <div class="car" id="car" tabindex="0" aria-label="Balances">
+    <div class="slide" style="--c:#F7931A;--g:247 147 26"><small>Onchain</small><b>1,480,000</b></div>
+    <div class="slide"><small>Lightning</small><b>147,714</b></div>
+    <div class="slide" style="--c:#009393;--g:0 147 147"><small>USDT</small><b>250.00</b></div>
+    <div class="slide" style="--c:#937AFF;--g:147 122 255"><small>Cards</small><b>2 paired</b></div>
+    <div class="slide" style="--c:#A3A3A3;--g:163 163 163"><small>Bank</small><b>No KYC</b></div></div>
+  <div class="row" style="margin-top:14px"><div class="dots" id="cdots"></div><span style="flex:1"></span><button class="btn glass icon sm" id="carp" aria-label="Previous"><svg class="ic" style="transform:rotate(180deg)"><use href="#chev"/></svg></button><button class="btn glass icon sm" id="carn" aria-label="Next"><svg class="ic"><use href="#chev"/></svg></button></div>
+  <div class="split" id="split" style="margin-top:22px"><div style="width:38%">Wallets</div><div class="grip" role="separator" aria-orientation="vertical" aria-label="Resize"></div><div>Activity</div></div>
+</section>
+
+<section class="card wide">
+  <h2>dialog · drawer · sheet · pin</h2><p class="note">The dialog pops, the drawer rises from the bottom, the sheet slides in from the right. Each one plays the reverse on close. <kbd>Esc</kbd> or a click outside closes them. The PIN boxes hop when all six are in.</p>
+  <div class="row" style="gap:28px"><button class="btn danger" id="odel"><svg class="ic"><use href="#x"/></svg>Delete wallet</button><button class="btn glass" id="orec"><svg class="ic"><use href="#down"/></svg>Receive</button><button class="btn glass" id="oset">Settings</button>
+    <div class="otp" id="otp" aria-label="PIN" style="margin-left:auto"><input inputmode="numeric" maxlength="1" placeholder=" " aria-label="Digit 1"><input inputmode="numeric" maxlength="1" placeholder=" " aria-label="Digit 2"><input inputmode="numeric" maxlength="1" placeholder=" " aria-label="Digit 3"><input inputmode="numeric" maxlength="1" placeholder=" " aria-label="Digit 4"><input inputmode="numeric" maxlength="1" placeholder=" " aria-label="Digit 5"><input inputmode="numeric" maxlength="1" placeholder=" " aria-label="Digit 6"></div></div>
+</section>
+
+<section class="card wide">
+  <h2>list rows</h2><p class="note">Hover shows the chevron, press sinks the row.</p>
+  <div class="list">
+    <button class="lrow"><i><svg class="ic"><use href="#down"/></svg></i><b>ana@lawallet.io<small>Just now</small></b><em>+2,100</em><svg class="ic chev"><use href="#chev"/></svg></button>
+    <button class="lrow out"><i><svg class="ic"><use href="#up"/></svg></i><b>Coffee<small>Settled · 2h ago</small></b><em>−350</em><svg class="ic chev"><use href="#chev"/></svg></button>
+    <button class="lrow"><i><svg class="ic"><use href="#down"/></svg></i><b>Savings<small>3 confirmations</small></b><em>+500,000</em><svg class="ic chev"><use href="#chev"/></svg></button>
+  </div>
+</section>
+</div>
+</main>
+<dialog id="ddel" aria-labelledby="ddel-t"><h3 id="ddel-t">Delete this wallet?</h3><p>Node will be removed from this phone. Its funds stay where they are, and you can connect it again.</p>
+  <div class="row"><button class="btn glass" data-close>Cancel</button><button class="btn danger" data-close data-toast>Delete</button></div></dialog>
+<dialog id="dset" class="side" aria-labelledby="dset-t"><div class="top" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><h3 id="dset-t" style="margin:0">Settings</h3><button class="btn glass icon sm" data-close aria-label="Close"><svg class="ic"><use href="#x"/></svg></button></div>
+  <div class="kv">Hide balance <button class="toggle" role="switch" aria-checked="false" aria-label="Hide balance"></button></div>
+  <div class="kv">Ask for PIN <button class="toggle" role="switch" aria-checked="true" aria-label="Ask for PIN"></button></div>
+  <div class="kv">Notifications <button class="toggle" role="switch" aria-checked="true" aria-label="Notifications"></button></div>
+  <div class="kv" style="border:0">Version <b>demo</b></div></dialog>
+<div class="menu" id="cm" role="menu"><button role="menuitem">Make primary</button><button role="menuitem">Rename</button><button role="menuitem">Copy address<kbd>C</kbd></button><hr><button role="menuitem" style="color:var(--bad)">Delete</button></div>
+<dialog id="drec" class="drawer" aria-labelledby="drec-t"><div class="grab"></div><h3 id="drec-t">Receive</h3><span class="sub">Show this code or share your address</span>
+  <div class="qr" id="qr" aria-hidden="true"></div>
+  <button class="chip"><small>lightning address</small><span>ana@lawallet.io<svg class="ic cp"><use href="#copy"/></svg><svg class="ic ok"><use href="#check"/></svg></span></button>
+  <div style="margin-top:22px"><button class="btn primary" data-close style="width:100%">Done</button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+function toast(bad, a, b) {
+  const t = document.createElement('div'); t.className = 'toast' + (bad ? ' bad' : '');
+  t.innerHTML = `<i><svg class="ic"><use href="#${bad ? 'x' : 'check'}"/></svg></i><b></b>`;
+  t.lastChild.append(a, Object.assign(document.createElement('small'), {textContent: b}));
+  $('#toasts').append(t); setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 220); }, 3000);
+}
+// network switch: sets the page tone and slides the pill
+const NAMES = {btc: 'Onchain', ln: 'Lightning', usdt: 'USDT'};
+$$('.seg button').forEach((b, i) => b.onclick = () => {
+  document.body.dataset.tone = b.dataset.tone;
+  $$('.seg button').forEach(x => x.setAttribute('aria-checked', x === b));
+  $('.seg .pill').style.transform = `translateX(${i * 100}%)`;
+});
+$('.seg .pill').style.transform = 'translateX(100%)';
+$$('.toggle').forEach(t => t.onclick = () => t.setAttribute('aria-checked', t.getAttribute('aria-checked') !== 'true'));
+// loading: the button is really disabled (no click, no Enter, no hover) and gets focus back after
+function busy(b, on) { const f = on ? document.activeElement === b : b._f; b._f = f; b.classList.toggle('loading', on); b.disabled = on; b.setAttribute('aria-busy', on); if (!on && f) b.focus(); }
+// 1.4 s spinner, then a toast
+function load(b, bad, a, m) { b.onclick = () => { busy(b, true); setTimeout(() => { busy(b, false); toast(bad, a, m); }, 1400); }; }
+load($('#send'), false, 'Sent 21,000 sats', 'to ana@lawallet.io');
+load($('[data-load]'), false, 'Sent', 'This is a demo, nothing moved.');
+load($('[data-fail]'), true, 'Could not delete', 'This is a demo, nothing changed.');
+$('#tok').onclick = () => toast(false, 'Received 2,100 sats', 'from ana@lawallet.io');
+$('#tbad').onclick = () => toast(true, 'Payment failed', 'No route. Try again.');
+$$('.wcard[role=radio]').forEach(w => w.onclick = () => {
+  $$('.wcard[role=radio]').forEach(x => x.setAttribute('aria-checked', x === w));
+  $('#inuse').textContent = (+w.dataset.sats).toLocaleString('en-US');
+});
+$('#addw').onclick = () => toast(false, 'Add wallet', 'This is a demo, nothing was added.');
+// progress: one number drives the bar, the ring and the steps
+let conf = 0, timer;
+function setConf(n) {
+  conf = n; const p = n / 6;
+  $('#bar').style.setProperty('--v', p * 100 + '%'); $('#bar').setAttribute('aria-valuenow', n);
+  $('#ring').style.setProperty('--p', p); $('#ring b').textContent = Math.round(p * 100) + '%';
+  $('#conf').textContent = n + ' of 6';
+  const at = n === 0 ? 0 : n < 2 ? 1 : n < 6 ? 2 : 4;   // which step is current; 4 = all done
+  $$('#steps li').forEach((li, i) => { li.classList.toggle('done', i < at); li.classList.toggle('now', i === at); });
+}
+$('#simulate').onclick = () => { clearInterval(timer); setConf(0); timer = setInterval(() => { setConf(conf + 1); if (conf === 6) { clearInterval(timer); toast(false, 'Payment final', '6 confirmations'); } }, 650); };
+$('#resetp').onclick = () => { clearInterval(timer); setConf(0); };
+// tabs
+const tabs = $$('.tabs [role=tab]'), panes = $$('.pane'), ink = $('.tabs .ink');
+function tab(i) { tabs.forEach((t, k) => t.setAttribute('aria-selected', k === i)); panes.forEach((p, k) => p.classList.toggle('on', k === i));
+  ink.style.width = tabs[i].offsetWidth + 'px'; ink.style.transform = `translateX(${tabs[i].offsetLeft}px)`; }
+tabs.forEach((t, i) => t.onclick = () => tab(i)); tab(0); addEventListener('resize', () => tab(tabs.findIndex(t => t.getAttribute('aria-selected') === 'true')));
+document.fonts && document.fonts.ready.then(() => tab(0));
+// accordion: one open at a time
+$$('.acc-h').forEach(h => h.onclick = () => { const open = h.getAttribute('aria-expanded') === 'true'; $$('.acc-h').forEach(x => x.setAttribute('aria-expanded', false)); h.setAttribute('aria-expanded', !open); });
+// slider
+const sl = $('#slider'); sl.oninput = () => { sl.style.setProperty('--p', sl.value / sl.max * 100 + '%'); $('#limit').textContent = (+sl.value).toLocaleString('en-US') + ' sats'; }; sl.oninput();
+// dropdown menu
+const dd = $('#dd'), ddb = $('button', dd);
+const ddOpen = o => { dd.classList.toggle('open', o); ddb.setAttribute('aria-expanded', o); };
+ddb.onclick = e => { e.stopPropagation(); ddOpen(!dd.classList.contains('open')); };
+$$('.menu button', dd).forEach(b => b.onclick = () => { $$('.menu button', dd).forEach(x => x.setAttribute('aria-checked', x === b)); $('#ddv').textContent = b.dataset.v; ddOpen(false); ddb.focus(); });
+addEventListener('click', e => { if (!dd.contains(e.target)) ddOpen(false); }); addEventListener('keydown', e => { if (e.key === 'Escape') ddOpen(false); });
+// skeleton: Load swaps the placeholders for rows, Reset puts them back
+const skel = $('#skel'), SK = skel.innerHTML;
+$('#load').onclick = e => { const b = e.currentTarget;
+  if (b.textContent !== 'Load') { skel.innerHTML = SK; b.textContent = 'Load'; return; }
+  busy(b, true);
+  setTimeout(() => { skel.innerHTML = '<div id="loaded" class="list" style="margin:0 -12px">' + $$('.lrow').slice(0, 2).map(r => r.outerHTML).join('') + '</div>'; busy(b, false); b.textContent = 'Reset'; }, 900); };
+// dialog and drawer
+$('#odel').onclick = () => $('#ddel').showModal(); $('#orec').onclick = () => $('#drec').showModal();
+function shut(d) { if (!d.open || d.classList.contains('closing')) return; d.classList.add('closing'); setTimeout(() => { d.classList.remove('closing'); d.close(); }, 260); }   // plays the close animation, then closes
+$('#oset').onclick = () => $('#dset').showModal();
+$$('[data-close]').forEach(b => b.onclick = () => { shut(b.closest('dialog')); if ('toast' in b.dataset) toast(true, 'Wallet deleted', 'This is a demo, nothing changed.'); });
+$$('dialog').forEach(d => { d.onclick = e => { if (e.target === d) shut(d); }; d.addEventListener('cancel', e => { e.preventDefault(); shut(d); }); });   // backdrop click and Esc
+const EYES = [[0, 0], [9, 0], [0, 9]]; let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+$('#qr').innerHTML = Array.from({length: 169}, (_, i) => { const x = i % 13, y = i / 13 | 0, e = EYES.find(([a, b]) => x >= a && x < a + 4 && y >= b && y < b + 4);
+  const on = e ? (x === e[0] || x === e[0] + 3 || y === e[1] || y === e[1] + 3) : rnd() < .5; return `<i class="${on ? '' : 'o'}" style="animation-delay:${(x + y) * 12}ms"></i>`; }).join('');
+// pin
+const otp = $('#otp'), cells = $$('input', otp);
+cells.forEach((c, i) => {
+  c.oninput = () => { c.value = c.value.replace(/\D/g, '').slice(-1); if (c.value && cells[i + 1]) cells[i + 1].focus();
+    if (cells.every(x => x.value)) { otp.classList.add('ok'); c.blur(); toast(false, 'PIN set', 'This is a demo, nothing was saved.'); setTimeout(() => { otp.classList.remove('ok'); cells.forEach(x => x.value = ''); }, 1600); } };
+  c.onkeydown = e => { if (e.key === 'Backspace' && !c.value && cells[i - 1]) cells[i - 1].focus(); };
+  c.onpaste = e => { e.preventDefault(); [...(e.clipboardData.getData('text').replace(/\D/g, '').slice(0, 6))].forEach((d, k) => { if (cells[k]) cells[k].value = d; }); (cells.find(x => !x.value) || c).focus(); cells[5].oninput(); };
+});
+// popovers and menubar: one open at a time, hover moves between menubar menus
+const dds = $$('.dd').filter(d => d.id !== 'dd');
+const ddSet = (d, o) => { dds.forEach(x => x.classList.toggle('open', o && x === d)); };
+dds.forEach(d => { const b = d.firstElementChild; b.onclick = e => { e.stopPropagation(); ddSet(d, !d.classList.contains('open')); };
+  b.onmouseenter = () => { if (d.parentElement.matches('.menubar') && $('.dd.open', d.parentElement)) ddSet(d, true); }; });
+const cm = $('#cm');
+$('#ctx').oncontextmenu = e => { e.preventDefault(); cm.style.left = Math.min(e.clientX, innerWidth - 220) + 'px'; cm.style.top = Math.min(e.clientY, innerHeight - 190) + 'px'; cm.classList.add('open'); };
+addEventListener('click', e => { if (!e.target.closest('.dd .menu.panel')) ddSet(null, false); cm.classList.remove('open'); });
+addEventListener('keydown', e => { if (e.key === 'Escape') { ddSet(null, false); cm.classList.remove('open'); } });
+addEventListener('scroll', () => cm.classList.remove('open'), true);
+// toggles
+$$('.tg').forEach(g => $$('button', g).forEach(b => b.onclick = () => $$('button', g).forEach(x => x.setAttribute('aria-pressed', x === b))));
+$$('.tgl').forEach(b => b.onclick = () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'));
+// pagination
+let page = 1; const PAGES = 5;
+function pg() { $('#pg').innerHTML = `<button ${page === 1 ? 'disabled' : ''} data-p="${page - 1}" aria-label="Previous page"><svg class="ic" style="transform:rotate(180deg)"><use href="#chev"/></svg></button>` +
+  Array.from({length: PAGES}, (_, i) => `<button data-p="${i + 1}" ${i + 1 === page ? 'aria-current="page"' : ''}>${i + 1}</button>`).join('') +
+  `<button ${page === PAGES ? 'disabled' : ''} data-p="${page + 1}" aria-label="Next page"><svg class="ic"><use href="#chev"/></svg></button>`; }
+$('#pg').onclick = e => { const b = e.target.closest('button'); if (b && !b.disabled) { page = +b.dataset.p; pg(); } }; pg();
+$$('.crumb a').forEach(a => a.onclick = e => e.preventDefault());
+$('#memo').oninput = e => $('#memoc').textContent = e.target.value.length + ' of 80';
+// combobox
+const cq = $('#cq'), cl = $('#cl');
+cq.oninput = () => { let n = 0; $$('button', cl).forEach(b => { b.hidden = !b.textContent.includes(cq.value.trim().toLowerCase()); n += !b.hidden; }); $('.none', cl).hidden = n > 0; };
+$$('button', cl).forEach(b => { b.onmousedown = e => e.preventDefault(); b.onclick = () => { cq.value = b.textContent; cq.oninput(); cq.blur(); }; });
+cq.onkeydown = e => { if (e.key === 'Enter') { const f = $$('button', cl).find(b => !b.hidden); if (f) f.click(); } };
+// calendar
+let cy = 2026, cmo = 11, picked = '2026-11-18'; const now = new Date();
+function cal() { const first = new Date(cy, cmo, 1).getDay(), n = new Date(cy, cmo + 1, 0).getDate(), d = $('#cdays');
+  $('#cmonth').textContent = new Date(cy, cmo, 1).toLocaleString('en-US', {month: 'long', year: 'numeric'});
+  d.innerHTML = '<i></i>'.repeat(first) + Array.from({length: n}, (_, i) => { const k = `${cy}-${cmo}-${i + 1}`, t = cy === now.getFullYear() && cmo === now.getMonth() && i + 1 === now.getDate();
+    return `<button data-k="${k}" class="${t ? 'today' : ''}" aria-pressed="${k === picked}">${i + 1}</button>`; }).join('');
+  d.style.animation = 'none'; d.offsetWidth; d.style.animation = ''; }
+$('#cdays').onclick = e => { const b = e.target.closest('button'); if (b) { picked = b.dataset.k; $$('#cdays button').forEach(x => x.setAttribute('aria-pressed', x === b)); } };
+$('#cprev').onclick = () => { if (--cmo < 0) { cmo = 11; cy--; } cal(); }; $('#cnext').onclick = () => { if (++cmo > 11) { cmo = 0; cy++; } cal(); }; cal();
+// carousel: native scroll snap, arrows, dots
+const car = $('#car'), slides = $$('.slide', car); $('#cdots').innerHTML = slides.map(() => '<i></i>').join('');
+const carAt = () => Math.round(car.scrollLeft / (slides[0].offsetWidth + 14));
+const carGo = i => car.scrollTo({left: Math.max(0, Math.min(slides.length - 1, i)) * (slides[0].offsetWidth + 14)});
+const carDots = () => $$('#cdots i').forEach((d, i) => d.classList.toggle('on', i === carAt()));
+car.onscroll = carDots; carDots(); $('#carp').onclick = () => carGo(carAt() - 1); $('#carn').onclick = () => carGo(carAt() + 1);
+car.onkeydown = e => { if (e.key === 'ArrowRight') carGo(carAt() + 1); if (e.key === 'ArrowLeft') carGo(carAt() - 1); };
+// resizable
+const split = $('#split'), grip = $('.grip', split);
+grip.onpointerdown = e => { grip.setPointerCapture(e.pointerId); grip.classList.add('drag');
+  grip.onpointermove = m => { const r = split.getBoundingClientRect(); split.firstElementChild.style.width = Math.max(15, Math.min(85, (m.clientX - r.left) / r.width * 100)) + '%'; };
+  grip.onpointerup = () => { grip.onpointermove = null; grip.classList.remove('drag'); }; };
+// profile: edit mode with local previews. Images are read in the browser only, nothing is sent anywhere.
+const pf = $('#pf'), pfFile = $('#pffile'), pfName = $('.pf-name', pf), pfBio = $('.pf-bio', pf), pfBox = {cover: $('.pf-cover', pf), av: $('.pf-pic', pf)}; let pfSlot, pfSaved;
+const pfCount = () => $('.pf-count', pf).textContent = pfBio.value.length + ' of 160';
+const pfImg = (slot, url) => { const box = pfBox[slot], old = $('img', box); if (old) old.remove();   // ponytail: blob URLs are not revoked, Cancel may need them back; they go with the page
+  if (url) { const i = new Image(); i.alt = ''; i.src = url; box.prepend(i); } box.dataset.url = url || ''; $(`[data-clear=${slot}]`, pf).hidden = !url; };
+const pfEdit = on => { pf.classList.toggle('editing', on); pfName.readOnly = pfBio.readOnly = !on; pfName.tabIndex = pfBio.tabIndex = on ? 0 : -1;
+  if (on) { pfSaved = {name: pfName.value, bio: pfBio.value, cover: pfBox.cover.dataset.url, av: pfBox.av.dataset.url}; pfCount(); pfName.focus(); } else $('#pfedit').focus(); };
+const pfTake = (slot, f) => { if (!f) return;
+  if (!/^image\/(png|jpeg|gif|webp)$/.test(f.type)) return toast(true, 'Not a supported image', 'Pick a JPG, PNG, GIF or WebP.');
+  if (f.size > 5e6) return toast(true, 'Image too large', 'Keep it under 5 MB.');
+  pfImg(slot, URL.createObjectURL(f)); };
+$('#pfedit').onclick = () => pfEdit(true);
+$('#pfcancel').onclick = () => { pfName.value = pfSaved.name; pfBio.value = pfSaved.bio; pfImg('cover', pfSaved.cover); pfImg('av', pfSaved.av); pfEdit(false); };
+$('#pfsave').onclick = () => { pfName.value = pfName.value.trim(); if (!pfName.value) { pfName.focus(); return toast(true, 'Name is empty', 'Add a name to save.'); }
+  $('span', pfBox.av).textContent = pfName.value[0].toUpperCase(); pfEdit(false); toast(false, 'Profile saved', 'Only in this page. Nothing was uploaded.'); };
+pfBio.oninput = pfCount; pfName.onkeydown = e => { if (e.key === 'Enter') pfBio.focus(); };
+pf.addEventListener('keydown', e => { if (e.key === 'Escape' && pf.classList.contains('editing')) $('#pfcancel').click(); });
+$$('[data-pick]', pf).forEach(b => b.onclick = () => { if (!pf.classList.contains('editing')) pfEdit(true);   // the photo works without Edit: it opens editing so Cancel can undo
+  pfSlot = b.dataset.pick; pfFile.click(); });
+$$('[data-clear]', pf).forEach(b => b.onclick = () => pfImg(b.dataset.clear, ''));
+pfFile.onchange = () => { pfTake(pfSlot, pfFile.files[0]); pfFile.value = ''; };
+$$('[data-slot]', pf).forEach(z => { const mark = on => pfBox[z.dataset.slot].classList.toggle('drop', on);
+  z.ondragover = e => { if (pf.classList.contains('editing')) { e.preventDefault(); mark(true); } }; z.ondragleave = () => mark(false);
+  z.ondrop = e => { if (!pf.classList.contains('editing')) return; e.preventDefault(); mark(false); pfTake(z.dataset.slot, e.dataTransfer.files[0]); }; });
+$('#pfadd').onclick = e => { const b = e.currentTarget, on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on);
+  $('span', b).textContent = on ? 'Saved' : 'Add contact'; $('use', b).setAttribute('href', on ? '#check' : '#plus'); };
+load($('#pfpay'), false, 'Sent 2,100 sats', 'This is a demo, nothing moved.');
+// field validation
+const ADDR = /^[a-z0-9._-]+@[a-z0-9-]+(\.[a-z0-9-]+)+$/i;
+function check(f, idle) {
+  const i = $('input', f), m = $('.msg', f);
+  const run = () => { const v = i.value.trim(), ok = ADDR.test(v), bad = !ok && v.includes('@') && document.activeElement !== i;
+    f.classList.toggle('valid', ok); f.classList.toggle('error', bad);
+    m.textContent = ok ? 'Lightning address found' : bad ? 'No wallet answers at this address' : idle; };
+  i.oninput = i.onblur = run; run();
+}
+check($('#demo'), 'Lightning address, bitcoin address or invoice'); check($('#to'), '');
+// recipient suggestions: contacts filtered by name or address; arrows move, Enter picks, Esc leaves
+const rcp = $('#rcp'), sopts = $$('#sugl button'); let act = -1;
+const sugVis = () => sopts.filter(b => !b.hidden);
+const sugMark = () => { sopts.forEach(b => b.classList.remove('act')); const b = sugVis()[act]; if (b) { b.classList.add('act'); b.scrollIntoView({block: 'nearest'}); } rcp.setAttribute('aria-activedescendant', b ? b.id : ''); };
+const sugFilter = () => { const q = rcp.value.trim().toLowerCase(); sopts.forEach(b => b.hidden = !(b.dataset.n + ' ' + b.dataset.v).includes(q));
+  $('#demo').classList.toggle('nomatch', !sugVis().length); rcp.setAttribute('aria-expanded', document.activeElement === rcp && sugVis().length > 0); act = -1; sugMark(); };
+rcp.addEventListener('input', sugFilter); rcp.addEventListener('focus', sugFilter); rcp.addEventListener('blur', () => rcp.setAttribute('aria-expanded', false));
+sopts.forEach(b => { b.onmousedown = e => e.preventDefault(); b.onclick = () => { rcp.value = b.dataset.v; rcp.blur(); rcp.dispatchEvent(new Event('input')); }; });   // the input event re-runs the check and the filter
+rcp.addEventListener('keydown', e => { const n = sugVis().length;
+  if (e.key === 'ArrowDown' && n) { e.preventDefault(); act = (act + 1) % n; sugMark(); }
+  if (e.key === 'ArrowUp' && n) { e.preventDefault(); act = (act - 1 + n) % n; sugMark(); }
+  if (e.key === 'Enter' && sugVis()[act]) { e.preventDefault(); sugVis()[act].click(); }
+  if (e.key === 'Escape') rcp.blur(); });
+$$('.chip').forEach(c => c.onclick = async () => {
+  try { await navigator.clipboard.writeText('ana@lawallet.io'); } catch (e) {}
+  c.classList.add('copied'); c.firstElementChild.textContent = 'copied';
+  setTimeout(() => { c.classList.remove('copied'); c.firstElementChild.textContent = 'lightning address'; }, 1500);
+});
+</script>
+</body>
+</html>

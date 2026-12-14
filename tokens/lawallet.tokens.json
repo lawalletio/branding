@@ -1,0 +1,1142 @@
+{
+  "$description": "LaWallet brand tokens. Source of truth for every generated file in tokens/. Edit hex values here, then run: python3 scripts/build_tokens.py",
+  "color": {
+    "$type": "color",
+    "night": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0392,
+          0.0392,
+          0.0392
+        ],
+        "hex": "#0a0a0a"
+      },
+      "$description": "Canvas. Also the ink colour for the logo and text on light backgrounds."
+    },
+    "paper": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9569,
+          0.9569,
+          0.9569
+        ],
+        "hex": "#f4f4f4"
+      },
+      "$description": "Light surface for print and on-light layouts."
+    },
+    "white": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hex": "#ffffff"
+      }
+    },
+    "lightning": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.298,
+          0.5529,
+          1.0
+        ],
+        "hex": "#4c8dff"
+      },
+      "$description": "Network tone: Lightning. Default tone of the brand."
+    },
+    "lightning-light": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.5098,
+          0.6863,
+          1.0
+        ],
+        "hex": "#82afff"
+      },
+      "$description": "Labels, links and focus rings on Lightning pages."
+    },
+    "lightning-dark": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2118,
+          0.3765,
+          0.6745
+        ],
+        "hex": "#3660ac"
+      }
+    },
+    "bitcoin": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9686,
+          0.5765,
+          0.102
+        ],
+        "hex": "#f7931a"
+      },
+      "$description": "Network tone: Bitcoin onchain."
+    },
+    "bitcoin-light": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          0.7098,
+          0.2784
+        ],
+        "hex": "#ffb547"
+      }
+    },
+    "bitcoin-dark": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.651,
+          0.3922,
+          0.0824
+        ],
+        "hex": "#a66415"
+      }
+    },
+    "tether": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0,
+          0.5765,
+          0.5765
+        ],
+        "hex": "#009393"
+      },
+      "$description": "Network tone: dollars (USDT)."
+    },
+    "tether-light": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.298,
+          0.702,
+          0.702
+        ],
+        "hex": "#4cb3b3"
+      }
+    },
+    "tether-dark": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0118,
+          0.3922,
+          0.3922
+        ],
+        "hex": "#036464"
+      }
+    },
+    "bank": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.5804,
+          0.6392,
+          0.7216
+        ],
+        "hex": "#94a3b8"
+      },
+      "$description": "Neutral tone for bank and fiat topics. Not a network."
+    },
+    "bank-light": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7961,
+          0.8353,
+          0.8824
+        ],
+        "hex": "#cbd5e1"
+      }
+    },
+    "neutral-900": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0902,
+          0.0902,
+          0.0902
+        ],
+        "hex": "#171717"
+      }
+    },
+    "neutral-800": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.149,
+          0.149,
+          0.149
+        ],
+        "hex": "#262626"
+      }
+    },
+    "neutral-700": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.251,
+          0.251,
+          0.251
+        ],
+        "hex": "#404040"
+      }
+    },
+    "neutral-500": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.451,
+          0.451,
+          0.451
+        ],
+        "hex": "#737373"
+      }
+    },
+    "neutral-400": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6392,
+          0.6392,
+          0.6392
+        ],
+        "hex": "#a3a3a3"
+      },
+      "$description": "Secondary text in artwork."
+    },
+    "neutral-200": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.898,
+          0.898,
+          0.898
+        ],
+        "hex": "#e5e5e5"
+      }
+    },
+    "neutral-100": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9608,
+          0.9608,
+          0.9608
+        ],
+        "hex": "#f5f5f5"
+      }
+    },
+    "text": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hex": "#ffffff"
+      },
+      "$description": "Primary text on Night."
+    },
+    "text-2": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hex": "#ffffff",
+        "alpha": 0.6
+      },
+      "$description": "Sentences on Night. Never lower than this for body copy."
+    },
+    "text-3": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hex": "#ffffff",
+        "alpha": 0.5
+      },
+      "$description": "Captions on Night. The floor for any text."
+    },
+    "success": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2902,
+          0.8706,
+          0.502
+        ],
+        "hex": "#4ade80"
+      },
+      "$description": "Money in, confirmed, valid. Always paired with an icon or a sign."
+    },
+    "danger": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9725,
+          0.4431,
+          0.4431
+        ],
+        "hex": "#f87171"
+      },
+      "$description": "Errors and failed payments, as text and icons."
+    },
+    "danger-strong": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9373,
+          0.2667,
+          0.2667
+        ],
+        "hex": "#ef4444"
+      },
+      "$description": "Fill of the destructive button."
+    },
+    "danger-light": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9882,
+          0.6471,
+          0.6471
+        ],
+        "hex": "#fca5a5"
+      }
+    },
+    "warning": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9843,
+          0.749,
+          0.1412
+        ],
+        "hex": "#fbbf24"
+      }
+    },
+    "glass": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hex": "#ffffff",
+        "alpha": 0.05
+      },
+      "$description": "Fill of fields and quiet glass surfaces."
+    },
+    "glass-strong": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hex": "#ffffff",
+        "alpha": 0.14
+      },
+      "$description": "Top of the glass button gradient."
+    },
+    "rim": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hex": "#ffffff",
+        "alpha": 0.09
+      },
+      "$description": "1 px inner rim of cards."
+    },
+    "rim-strong": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hex": "#ffffff",
+        "alpha": 0.14
+      },
+      "$description": "1 px inner rim of fields and controls."
+    }
+  },
+  "gradient": {
+    "$type": "gradient",
+    "card": {
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1333,
+              0.1333,
+              0.1412
+            ],
+            "hex": "#222224"
+          },
+          "position": 0
+        },
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0784,
+              0.0784,
+              0.0824
+            ],
+            "hex": "#141415"
+          },
+          "position": 0.38
+        },
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0275,
+              0.0275,
+              0.0275
+            ],
+            "hex": "#070707"
+          },
+          "position": 1
+        }
+      ],
+      "$description": "Card surface, drawn at 135deg: lit at the top left, black at the bottom right.",
+      "$extensions": {
+        "io.lawallet": {
+          "angle": "135deg"
+        }
+      }
+    },
+    "headline": {
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0.5098,
+              0.6863,
+              1.0
+            ],
+            "hex": "#82afff"
+          },
+          "position": 0
+        },
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0.298,
+              0.5529,
+              1.0
+            ],
+            "hex": "#4c8dff"
+          },
+          "position": 0.4
+        },
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0.298,
+              0.702,
+              0.702
+            ],
+            "hex": "#4cb3b3"
+          },
+          "position": 1
+        }
+      ],
+      "$description": "One highlighted phrase in a headline, drawn at 90deg.",
+      "$extensions": {
+        "io.lawallet": {
+          "angle": "90deg"
+        }
+      }
+    }
+  },
+  "font": {
+    "$type": "fontFamily",
+    "sans": {
+      "$value": [
+        "Geist",
+        "ui-sans-serif",
+        "system-ui",
+        "sans-serif"
+      ],
+      "$description": "Everything except labels, data and code."
+    },
+    "mono": {
+      "$value": [
+        "Geist Mono",
+        "ui-monospace",
+        "Menlo",
+        "monospace"
+      ],
+      "$description": "Labels, addresses, amounts in data, code."
+    }
+  },
+  "weight": {
+    "$type": "fontWeight",
+    "light": {
+      "$value": 300
+    },
+    "regular": {
+      "$value": 400,
+      "$description": "Body."
+    },
+    "medium": {
+      "$value": 500,
+      "$description": "UI labels."
+    },
+    "semibold": {
+      "$value": 600,
+      "$description": "Buttons, amounts, balances."
+    },
+    "extrabold": {
+      "$value": 800,
+      "$description": "Display, headlines and the logo."
+    },
+    "black": {
+      "$value": 900
+    }
+  },
+  "type": {
+    "$type": "typography",
+    "display": {
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": {
+          "value": 96,
+          "unit": "px"
+        },
+        "fontWeight": 800,
+        "lineHeight": 0.93,
+        "letterSpacing": {
+          "value": -3.84,
+          "unit": "px"
+        }
+      },
+      "$description": "Display: 800, -4% tracking, 0.93 line. 96 px on desktop, 48 on mobile; on artboards size it to the width.",
+      "$extensions": {
+        "io.lawallet": {
+          "trackingEm": -0.04
+        }
+      }
+    },
+    "headline": {
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": {
+          "value": 44,
+          "unit": "px"
+        },
+        "fontWeight": 800,
+        "lineHeight": 1.05,
+        "letterSpacing": {
+          "value": -1.32,
+          "unit": "px"
+        }
+      },
+      "$description": "Headline: 800, 44 / 46, -3% tracking.",
+      "$extensions": {
+        "io.lawallet": {
+          "trackingEm": -0.03
+        }
+      }
+    },
+    "body": {
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": {
+          "value": 20,
+          "unit": "px"
+        },
+        "fontWeight": 400,
+        "lineHeight": 1.5,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "Marketing body: 400, 20 / 30.",
+      "$extensions": {
+        "io.lawallet": {
+          "trackingEm": 0
+        }
+      }
+    },
+    "ui": {
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": {
+          "value": 16,
+          "unit": "px"
+        },
+        "fontWeight": 400,
+        "lineHeight": 1.5,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "Interface body: 400, 16 / 24.",
+      "$extensions": {
+        "io.lawallet": {
+          "trackingEm": 0
+        }
+      }
+    },
+    "label": {
+      "$value": {
+        "fontFamily": "{font.mono}",
+        "fontSize": {
+          "value": 14,
+          "unit": "px"
+        },
+        "fontWeight": 500,
+        "lineHeight": 1,
+        "letterSpacing": {
+          "value": 1.96,
+          "unit": "px"
+        }
+      },
+      "$description": "Label: Geist Mono 14, +14% tracking, uppercase.",
+      "$extensions": {
+        "io.lawallet": {
+          "trackingEm": 0.14
+        }
+      }
+    },
+    "data": {
+      "$value": {
+        "fontFamily": "{font.mono}",
+        "fontSize": {
+          "value": 18,
+          "unit": "px"
+        },
+        "fontWeight": 400,
+        "lineHeight": 1.4,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "Addresses, commands and other data: Geist Mono 18.",
+      "$extensions": {
+        "io.lawallet": {
+          "trackingEm": 0
+        }
+      }
+    },
+    "balance": {
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": {
+          "value": 72,
+          "unit": "px"
+        },
+        "fontWeight": 600,
+        "lineHeight": 1.05,
+        "letterSpacing": {
+          "value": -2.16,
+          "unit": "px"
+        }
+      },
+      "$description": "Balance: 600, 72, tabular figures.",
+      "$extensions": {
+        "io.lawallet": {
+          "trackingEm": -0.03
+        }
+      }
+    },
+    "amount": {
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": {
+          "value": 18,
+          "unit": "px"
+        },
+        "fontWeight": 600,
+        "lineHeight": 1.2,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "Amounts in rows: 600, 18, tabular figures.",
+      "$extensions": {
+        "io.lawallet": {
+          "trackingEm": 0
+        }
+      }
+    }
+  },
+  "space": {
+    "$type": "dimension",
+    "$description": "4-point scale. Every gap, padding and size is a step on it.",
+    "1": {
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      }
+    },
+    "2": {
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      }
+    },
+    "3": {
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
+    },
+    "4": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
+    },
+    "5": {
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
+    },
+    "6": {
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      }
+    },
+    "7": {
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      }
+    },
+    "8": {
+      "$value": {
+        "value": 64,
+        "unit": "px"
+      }
+    },
+    "9": {
+      "$value": {
+        "value": 96,
+        "unit": "px"
+      }
+    },
+    "10": {
+      "$value": {
+        "value": 128,
+        "unit": "px"
+      }
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "small": {
+      "$value": {
+        "value": 10,
+        "unit": "px"
+      },
+      "$description": "Menu items, small controls."
+    },
+    "tile": {
+      "$value": {
+        "value": 14,
+        "unit": "px"
+      },
+      "$description": "Wallet tiles and icon squares."
+    },
+    "control": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "Fields, alerts, toasts."
+    },
+    "panel": {
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$description": "Wallet cards and inner panels."
+    },
+    "card": {
+      "$value": {
+        "value": 28,
+        "unit": "px"
+      },
+      "$description": "Cards, dialogs."
+    },
+    "sheet": {
+      "$value": {
+        "value": 30,
+        "unit": "px"
+      },
+      "$description": "Drawers and side sheets, on the open edges."
+    },
+    "pill": {
+      "$value": {
+        "value": 999,
+        "unit": "px"
+      },
+      "$description": "Buttons, chips, badges, the app bar."
+    }
+  },
+  "size": {
+    "$type": "dimension",
+    "button-lg": {
+      "$value": {
+        "value": 56,
+        "unit": "px"
+      },
+      "$description": "Main action."
+    },
+    "button": {
+      "$value": {
+        "value": 46,
+        "unit": "px"
+      },
+      "$description": "Default button."
+    },
+    "button-sm": {
+      "$value": {
+        "value": 34,
+        "unit": "px"
+      },
+      "$description": "Inline button."
+    },
+    "scan-app": {
+      "$value": {
+        "value": 87,
+        "unit": "px"
+      },
+      "$description": "Scan button in the app bar."
+    },
+    "scan-web": {
+      "$value": {
+        "value": 56,
+        "unit": "px"
+      }
+    },
+    "scan-inline": {
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      }
+    },
+    "icon-sm": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
+    },
+    "icon": {
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      }
+    },
+    "icon-md": {
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
+    },
+    "icon-lg": {
+      "$value": {
+        "value": 36,
+        "unit": "px"
+      }
+    },
+    "icon-stroke": {
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$description": "Lucide stroke on a 24 grid."
+    },
+    "touch": {
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      },
+      "$description": "Minimum touch target in the app. 44 on web."
+    }
+  },
+  "duration": {
+    "$type": "duration",
+    "press": {
+      "$value": {
+        "value": 80,
+        "unit": "ms"
+      },
+      "$description": "Press feedback."
+    },
+    "in": {
+      "$value": {
+        "value": 140,
+        "unit": "ms"
+      },
+      "$description": "Hover, focus and colour changes on controls."
+    },
+    "fast": {
+      "$value": {
+        "value": 200,
+        "unit": "ms"
+      },
+      "$description": "Enter fades, toggles, closing overlays."
+    },
+    "base": {
+      "$value": {
+        "value": 300,
+        "unit": "ms"
+      },
+      "$description": "Screen transitions, tint changes, sheets."
+    },
+    "slow": {
+      "$value": {
+        "value": 600,
+        "unit": "ms"
+      },
+      "$description": "Home intro, staggered lists."
+    },
+    "reveal": {
+      "$value": {
+        "value": 1000,
+        "unit": "ms"
+      },
+      "$description": "Web scroll reveals and count-ups only."
+    }
+  },
+  "ease": {
+    "$type": "cubicBezier",
+    "ui": {
+      "$value": [
+        0.2,
+        0.7,
+        0.3,
+        1
+      ],
+      "$description": "Controls: hover, focus, colour."
+    },
+    "pop": {
+      "$value": [
+        0.3,
+        1.3,
+        0.5,
+        1
+      ],
+      "$description": "Overlays and toasts arriving, with a small overshoot."
+    },
+    "out": {
+      "$value": [
+        0.33,
+        1,
+        0.68,
+        1
+      ],
+      "$description": "Entering."
+    },
+    "in": {
+      "$value": [
+        0.4,
+        0,
+        1,
+        1
+      ],
+      "$description": "Leaving."
+    },
+    "in-out": {
+      "$value": [
+        0.65,
+        0,
+        0.35,
+        1
+      ],
+      "$description": "Moving from A to B on screen, loops."
+    }
+  },
+  "tone": {
+    "$description": "One tone per page: set data-tone=\"ln | btc | usdt | bank\" on any element and everything inside takes that colour. dome and pool describe the backdrop light.",
+    "ln": {
+      "color": {
+        "$type": "color",
+        "$value": "{color.lightning}"
+      },
+      "light": {
+        "$type": "color",
+        "$value": "{color.lightning-light}"
+      },
+      "pool": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2196,
+            0.7412,
+            0.9725
+          ],
+          "hex": "#38bdf8"
+        },
+        "$description": "Second, softer light low on one side."
+      },
+      "dome-alpha": {
+        "$type": "number",
+        "$value": 0.32
+      },
+      "pool-alpha": {
+        "$type": "number",
+        "$value": 0.12
+      },
+      "pool-x": {
+        "$type": "number",
+        "$value": 100,
+        "$description": "Horizontal position of the pool light, in percent."
+      }
+    },
+    "btc": {
+      "color": {
+        "$type": "color",
+        "$value": "{color.bitcoin}"
+      },
+      "light": {
+        "$type": "color",
+        "$value": "{color.bitcoin-light}"
+      },
+      "pool": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            0.7098,
+            0.2784
+          ],
+          "hex": "#ffb547"
+        },
+        "$description": "Second, softer light low on one side."
+      },
+      "dome-alpha": {
+        "$type": "number",
+        "$value": 0.34
+      },
+      "pool-alpha": {
+        "$type": "number",
+        "$value": 0.14
+      },
+      "pool-x": {
+        "$type": "number",
+        "$value": 0,
+        "$description": "Horizontal position of the pool light, in percent."
+      }
+    },
+    "usdt": {
+      "color": {
+        "$type": "color",
+        "$value": "{color.tether}"
+      },
+      "light": {
+        "$type": "color",
+        "$value": "{color.tether-light}"
+      },
+      "pool": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3137,
+            0.6863,
+            0.5843
+          ],
+          "hex": "#50af95"
+        },
+        "$description": "Second, softer light low on one side."
+      },
+      "dome-alpha": {
+        "$type": "number",
+        "$value": 0.42
+      },
+      "pool-alpha": {
+        "$type": "number",
+        "$value": 0.14
+      },
+      "pool-x": {
+        "$type": "number",
+        "$value": 100,
+        "$description": "Horizontal position of the pool light, in percent."
+      }
+    },
+    "bank": {
+      "color": {
+        "$type": "color",
+        "$value": "{color.bank}"
+      },
+      "light": {
+        "$type": "color",
+        "$value": "{color.bank-light}"
+      },
+      "pool": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7961,
+            0.8353,
+            0.8824
+          ],
+          "hex": "#cbd5e1"
+        },
+        "$description": "Second, softer light low on one side."
+      },
+      "dome-alpha": {
+        "$type": "number",
+        "$value": 0.22
+      },
+      "pool-alpha": {
+        "$type": "number",
+        "$value": 0.06
+      },
+      "pool-x": {
+        "$type": "number",
+        "$value": 100,
+        "$description": "Horizontal position of the pool light, in percent."
+      }
+    }
+  }
+}

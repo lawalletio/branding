@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0A0A0A">
+<title>Wallet home · LaWallet brand example</title>
+<!-- The wallet's home screen from the kit's tokens: one tone per network, the address, the balance, activity
+     and the Receive · scan · Send bar. Click the dots to change network. Rules: guidelines/web-and-app.md -->
+<link rel="icon" href="../logo/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#000;color:var(--lw-color-text);font:var(--lw-type-ui);-webkit-font-smoothing:antialiased}
+svg.ic{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.screen{position:relative;overflow:hidden;width:min(100vw,390px);height:min(100vh,844px);padding:var(--lw-space-5) var(--lw-space-4);display:flex;flex-direction:column;align-items:center;
+  border-radius:36px;background:var(--lw-color-night);box-shadow:inset 0 0 0 1px var(--lw-color-rim)}
+/* backdrop: the tone as a dome from above, a softer pool low on one side */
+.screen::before{content:"";position:absolute;inset:0;transition:opacity var(--lw-duration-base);background:
+  radial-gradient(330px circle at var(--lw-tone-pool-x) 66%,rgb(var(--lw-tone-pool-rgb) / var(--lw-tone-pool-alpha)),rgb(var(--lw-tone-pool-rgb) / calc(var(--lw-tone-pool-alpha) * .35)) 55%,transparent),
+  radial-gradient(410px circle at 50% 20%,rgb(var(--lw-tone-rgb) / var(--lw-tone-dome-alpha)),rgb(var(--lw-tone-rgb) / calc(var(--lw-tone-dome-alpha) * .35)) 55%,transparent)}
+.screen>*{position:relative}
+.addr{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 18px;border:0;border-radius:18px;color:inherit;cursor:pointer;
+  background:rgb(var(--lw-tone-rgb) / .12);box-shadow:inset 0 0 0 1px rgb(var(--lw-tone-rgb) / .55)}
+.addr small{font:500 10px/1 var(--lw-font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--lw-tone-light)}
+.addr span{display:flex;align-items:center;gap:8px;font:500 16px/1 var(--lw-font-sans)}.addr .ic{font-size:14px;color:var(--lw-color-text-2)}
+.balance{margin:56px 0 0;font:var(--lw-type-balance);font-size:56px;letter-spacing:var(--lw-type-balance-tracking);font-variant-numeric:tabular-nums}
+.fiat{margin:20px 0 0;color:var(--lw-color-neutral-400)}
+.dots{display:flex;gap:8px;margin:32px 0 0}
+.dots button{width:8px;height:8px;padding:0;border:0;border-radius:4px;background:rgb(255 255 255 / .22);cursor:pointer;transition:width var(--lw-duration-fast) var(--lw-ease-pop),background-color var(--lw-duration-fast)}
+.dots button[aria-pressed=true]{width:22px;background:var(--lw-tone)}
+.rows{align-self:stretch;margin:40px 0 0;padding:0;list-style:none}
+.rows h2{margin:0 0 var(--lw-space-4) var(--lw-space-2);font:600 12px/1 var(--lw-font-sans);letter-spacing:.05em;text-transform:uppercase;color:var(--lw-color-neutral-400)}
+.rows li{display:flex;align-items:center;gap:var(--lw-space-3);min-height:60px;padding:var(--lw-space-2)}
+.rows i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;font-size:20px;background:rgb(255 255 255 / .08)}
+.rows .in i{background:rgb(74 222 128 / .14);color:var(--lw-color-success)}
+.rows b{display:block;font-weight:500}.rows small{color:var(--lw-color-text-3);font-size:13px}
+.rows .amt{margin-left:auto;font:var(--lw-type-amount);font-variant-numeric:tabular-nums}.rows .in .amt{color:var(--lw-color-success)}
+/* the bar: glass pill, Receive and Send either side of the round scan button, which takes the page tone */
+.bar{position:absolute;left:var(--lw-space-4);right:var(--lw-space-4);bottom:var(--lw-space-5);display:flex;align-items:center;height:72px;padding:6px;border-radius:var(--lw-radius-pill);
+  background:rgb(30 30 30 / .72);box-shadow:inset 0 0 0 1px rgb(255 255 255 / .1),0 8px 30px rgb(0 0 0 / .6)}
+.bar .act{flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:0;border-radius:var(--lw-radius-pill);color:var(--lw-color-paper);font:500 12px/1 var(--lw-font-sans);cursor:pointer;
+  background:linear-gradient(rgb(255 255 255 / .14),rgb(255 255 255 / .06));box-shadow:inset 0 1px 0 rgb(255 255 255 / .22)}
+.bar .act .ic{font-size:17px}
+.scan{flex:none;width:var(--lw-size-scan-app);height:var(--lw-size-scan-app);margin:0 -4px;display:grid;place-items:center;border:0;border-radius:50%;color:#fff;font-size:36px;cursor:pointer;z-index:1;
+  background:linear-gradient(rgb(255 255 255 / .28),transparent 50%),linear-gradient(color-mix(in srgb,var(--lw-tone) 86%,#fff),var(--lw-tone) 50%,color-mix(in srgb,var(--lw-tone) 62%,#000));
+  box-shadow:inset 0 1.5px 0 rgb(255 255 255 / .45),inset 0 0 0 1.5px rgb(255 255 255 / .14);transition:transform var(--lw-duration-in) var(--lw-ease-ui)}
+.scan:active,.bar .act:active{transform:scale(.96);transition-duration:var(--lw-duration-press)}
+button:focus-visible{outline:2px solid var(--lw-tone-light);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{transition-duration:1ms!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="in" viewBox="0 0 24 24"><path d="m7 7 10 10M17 7v10H7"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+<symbol id="scan" viewBox="0 0 24 24"><path d="M17 12v4a1 1 0 0 1-1 1h-4M17 3h2a2 2 0 0 1 2 2v2M17 8V7M21 17v2a2 2 0 0 1-2 2h-2M3 7V5a2 2 0 0 1 2-2h2M7 17h.01M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="7" width="5" height="5" rx="1"/></symbol>
+</defs></svg>
+<main class="screen" id="screen" data-tone="ln">
+  <button class="addr"><small id="kind">Lightning address</small><span>ana@lawallet.io <svg class="ic"><use href="#copy"/></svg></span></button>
+  <p class="balance" id="bal">147,714</p>
+  <p class="fiat" id="fiat">≈ $ 142.08</p>
+  <div class="dots" role="group" aria-label="Network">
+    <button aria-label="Onchain" data-t="btc" aria-pressed="false"></button><button aria-label="Lightning" data-t="ln" aria-pressed="true"></button><button aria-label="Dollars" data-t="usdt" aria-pressed="false"></button>
+  </div>
+  <ul class="rows">
+    <h2>Today</h2>
+    <li class="in"><i><svg class="ic"><use href="#in"/></svg></i><span><b>ana@lawallet.io</b><small>Just now</small></span><span class="amt">+2,100</span></li>
+    <li><i><svg class="ic"><use href="#out"/></svg></i><span><b>Coffee</b><small>Settled · 2h ago</small></span><span class="amt">−350</span></li>
+  </ul>
+  <div class="bar">
+    <button class="act"><svg class="ic"><use href="#in"/></svg>Receive</button>
+    <button class="scan" aria-label="Scan"><svg class="ic"><use href="#scan"/></svg></button>
+    <button class="act"><svg class="ic"><use href="#out"/></svg>Send</button>
+  </div>
+</main>
+<script>
+const PAGES = {btc: ['Silent payments', '1,480,000', '≈ $ 1,423.50'], ln: ['Lightning address', '147,714', '≈ $ 142.08'], usdt: ['Tether address', '250.00', 'USDT']};
+document.querySelectorAll('.dots button').forEach(b => b.onclick = () => {
+  document.getElementById('screen').dataset.tone = b.dataset.t;
+  document.querySelectorAll('.dots button').forEach(o => o.setAttribute('aria-pressed', o === b));
+  const [kind, bal, fiat] = PAGES[b.dataset.t];
+  document.getElementById('kind').textContent = kind; document.getElementById('bal').textContent = bal; document.getElementById('fiat').textContent = fiat;
+});
+</script>
+</body>
+</html>

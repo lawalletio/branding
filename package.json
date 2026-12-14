@@ -1,0 +1,24 @@
+{
+  "name": "@lawallet/branding",
+  "version": "0.1.0",
+  "description": "LaWallet brand kit: logo, design tokens, components, guidelines and social templates.",
+  "type": "module",
+  "license": "MIT",
+  "repository": "github:lawalletio/branding",
+  "homepage": "https://github.com/lawalletio/branding#readme",
+  "keywords": ["lawallet", "brand", "design-tokens", "design-system", "bitcoin", "lightning"],
+  "files": ["tokens", "logo", "symbols", "icons", "components", "DESIGN.md", "AGENTS.md", "llms.txt", "TRADEMARKS.md"],
+  "exports": {
+    ".": { "types": "./tokens/tokens.d.ts", "default": "./tokens/tokens.js" },
+    "./tokens.css": "./tokens/tokens.css",
+    "./components.css": "./components/components.css",
+    "./tokens/*": "./tokens/*",
+    "./logo/*": "./logo/*",
+    "./symbols/*": "./symbols/*",
+    "./icons/*": "./icons/*"
+  },
+  "scripts": {
+    "build": "python3 scripts/build_tokens.py",
+    "check": "python3 scripts/build_tokens.py --check"
+  }
+}

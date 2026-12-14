@@ -1,0 +1,79 @@
+# LaWallet branding
+
+> The LaWallet brand kit: logo files, design tokens, components, guidelines and social templates for building any LaWallet service, app, web page, post or product. LaWallet is a Lightning wallet built for communities. The look: a near-black canvas (#0A0A0A), one network colour of light at a time (Lightning blue #4C8DFF, Bitcoin orange #F7931A, dollar teal #009393), Geist 800 headlines, Geist Mono labels, glass controls.
+
+Start with DESIGN.md. Never redraw the logo; use the files. Never hard-code a value; use a token. One tone per page. Paths are relative to https://raw.githubusercontent.com/lawalletio/branding/main/
+
+## Start here
+
+- [DESIGN.md](DESIGN.md): the whole design system in one portable file, tokens in YAML front matter
+- [AGENTS.md](AGENTS.md): how an AI agent uses and edits this kit
+- [README.md](README.md): overview and quick start for people
+- [TRADEMARKS.md](TRADEMARKS.md): who may use the name and the logo, and how
+
+## Tokens
+
+- [tokens/lawallet.tokens.json](tokens/lawallet.tokens.json): source of truth, W3C Design Tokens format (2025.10)
+- [tokens/tokens.css](tokens/tokens.css): CSS variables `--lw-*`, and the tone switch `data-tone`
+- [tokens/tokens.json](tokens/tokens.json): flat names to CSS-ready values
+- [tokens/tokens.js](tokens/tokens.js): the same as an ES module, typed by tokens.d.ts
+- [tokens/tailwind.css](tokens/tailwind.css): Tailwind CSS v4 `@theme`
+- [tokens/tailwind.preset.cjs](tokens/tailwind.preset.cjs): Tailwind CSS v3 preset
+
+## Guidelines
+
+- [guidelines/foundation.md](guidelines/foundation.md): what LaWallet is, pillars, audiences, product names
+- [guidelines/logo.md](guidelines/logo.md): construction, versions, clear space, sizes, misuse
+- [guidelines/colour.md](guidelines/colour.md): Night, the network tones, the backdrop recipe, state colours, contrast
+- [guidelines/typography.md](guidelines/typography.md): Geist and Geist Mono, the scale, numbers
+- [guidelines/symbols-and-icons.md](guidelines/symbols-and-icons.md): the symbols, the sat sign, the Lucide icon set
+- [guidelines/illustration.md](guidelines/illustration.md): glass scenes, screenshots, card art, photography
+- [guidelines/voice.md](guidelines/voice.md): traits, lines, word list, interface copy, Spanish
+- [guidelines/motion.md](guidelines/motion.md): durations, curves, signature moments, where animations will go
+- [guidelines/web-and-app.md](guidelines/web-and-app.md): the hero, spacing, the wallet screen, the scan button
+- [guidelines/social-media.md](guidelines/social-media.md): the post, formats, safe zones, writing and export
+- [guidelines/print.md](guidelines/print.md): NFC cards, stickers, apparel, colour in print
+- [guidelines/accessibility.md](guidelines/accessibility.md): the checklist and measured contrast
+
+## Logo
+
+- [logo/README.md](logo/README.md): every file and when to use it
+- [logo/svg/lawallet-logo-on-dark.svg](logo/svg/lawallet-logo-on-dark.svg): the default logo, white wordmark, for dark backgrounds
+- [logo/svg/lawallet-logo-on-light.svg](logo/svg/lawallet-logo-on-light.svg): ink wordmark, for light backgrounds
+- [logo/svg/lawallet-logo-mono-white.svg](logo/svg/lawallet-logo-mono-white.svg): one colour, white
+- [logo/svg/lawallet-logo-mono-ink.svg](logo/svg/lawallet-logo-mono-ink.svg): one colour, ink
+- [logo/svg/lawallet-isotype-color.svg](logo/svg/lawallet-isotype-color.svg): the isotype alone
+- [logo/svg/lawallet-app-icon.svg](logo/svg/lawallet-app-icon.svg): app icon tile
+- [logo/svg/lawallet-avatar-round.svg](logo/svg/lawallet-avatar-round.svg): social avatar
+- [logo/favicon.svg](logo/favicon.svg): favicon
+
+## Symbols and icons
+
+- [symbols/svg/](symbols/svg): thirteen solid symbols on a 100 grid, `lawallet-symbol-<name>.svg`: bitcoin, sat, lightning, onchain, dollars, swap, scan, tap, address, keys, server, halving, bank
+- [icons/sprite.svg](icons/sprite.svg): the icon set as an SVG sprite, ids `i-<lucide name>`
+- [icons/svg/](icons/svg): the three icons drawn for LaWallet (sats, onchain, dollars)
+
+## Components
+
+- [components/README.md](components/README.md): the catalogue, with class names and states
+- [components/components.css](components/components.css): styles for every component, built on the tokens
+- [components/index.html](components/index.html): every component live, with all states and motion
+
+## Social media
+
+- [social/README.md](social/README.md): how to make a post
+- [social/template.html](social/template.html): one template, driven by query parameters (format, tone, eyebrow, head, size, symbol, footer)
+- [social/render.sh](social/render.sh): renders the template to PNG with headless Chrome
+- [social/examples/](social/examples): rendered posts in every format
+
+## Examples
+
+- [examples/landing.html](examples/landing.html): a landing hero built from the kit
+- [examples/wallet.html](examples/wallet.html): the wallet home screen, with the three network pages
+
+## Optional
+
+- [fonts/README.md](fonts/README.md): loading Geist and Geist Mono
+- [CONTRIBUTING.md](CONTRIBUTING.md): adding guidelines, assets and animations
+- [CHANGELOG.md](CHANGELOG.md): what changed
+- [LICENSE](LICENSE): MIT, for code and tokens

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0A0A0A">
+<title>Landing hero · LaWallet brand example</title>
+<!-- A hero built only from the kit: tokens, the logo file, one primary button. Rules: guidelines/web-and-app.md -->
+<link rel="icon" href="../logo/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../components/components.css">
+<style>
+body{min-height:100vh;display:flex;flex-direction:column;background:var(--lw-color-night)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:var(--lw-space-5);padding:var(--lw-space-5) var(--lw-space-6)}
+nav img{height:26px;display:block}
+nav div{display:flex;align-items:center;gap:var(--lw-space-5);font:500 14px/1 var(--lw-font-sans)}
+nav a{color:var(--lw-color-text-2);text-decoration:none}nav a:hover{color:var(--lw-color-text)}
+.hero{position:relative;flex:1;overflow:hidden;display:grid;place-items:center;padding:var(--lw-space-9) var(--lw-space-5);text-align:center;
+  background:radial-gradient(105vw circle at 50% 20%,rgb(var(--lw-tone-rgb) / var(--lw-tone-dome-alpha)),rgb(var(--lw-tone-rgb) / calc(var(--lw-tone-dome-alpha) * .35)) 55%,transparent)}
+/* the giant @ behind the headline: the headline gradient at 34%, fading out to the bottom left */
+.hero::before{content:"@";position:absolute;right:-7%;top:-21%;font:800 74vw/1 var(--lw-font-sans);transform:rotate(-10deg);opacity:.34;pointer-events:none;
+  background:linear-gradient(140deg,#82AFFF 12%,#4C8DFF 42%,#009393 78%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  -webkit-mask-image:linear-gradient(200deg,#000 30%,transparent 82%);mask-image:linear-gradient(200deg,#000 30%,transparent 82%)}
+.hero>div{position:relative}
+.hero h1{margin:0 0 var(--lw-space-5);font:var(--lw-type-display);font-size:clamp(48px,9vw,96px);letter-spacing:var(--lw-type-display-tracking)}
+.hero p{margin:0 auto var(--lw-space-6);max-width:672px;font:var(--lw-type-body);color:var(--lw-color-text-2)}
+.hero p.facts{margin:var(--lw-space-6) 0 0;font:400 12px/1 var(--lw-font-mono);color:var(--lw-color-text-3)}
+</style>
+</head>
+<body data-tone="ln">
+<nav>
+  <a href="#"><img src="../logo/svg/lawallet-logo-on-dark.svg" alt="LaWallet"></a>
+  <div><a href="#">Wallet</a><a href="#">Docs</a><button class="btn sm glass">Get the app</button></div>
+</nav>
+<main class="hero" style="max-width:none;margin:0">
+  <div>
+    <h1>Lightning addresses<br>for everyone.</h1>
+    <p>Give your community a wallet, an address and a card. Open source, on your own server.</p>
+    <button class="btn lg primary">Download for Android</button>
+    <p class="facts">free forever · no ads · android 9+ · mit</p>
+  </div>
+</main>
+</body>
+</html>

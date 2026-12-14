@@ -72,6 +72,15 @@ document.addEventListener('keydown', e => {
   if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !typing)) { e.preventDefault(); if (!search.open) openSearch(); }
 });
 
+// cards: the light of the hover follows the pointer (site.css reads --mx and --my)
+document.addEventListener('pointermove', e => {
+  const card = e.target.closest?.('.card');
+  if (!card) return;
+  const box = card.getBoundingClientRect();
+  card.style.setProperty('--mx', e.clientX - box.left + 'px');
+  card.style.setProperty('--my', e.clientY - box.top + 'px');
+});
+
 // the table of contents follows the reading position
 const tocLinks = $$('.toc a[href^="#"]');
 if (tocLinks.length) {

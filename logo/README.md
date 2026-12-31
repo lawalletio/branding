@@ -28,7 +28,7 @@ PNG files are named `<file>-<size>w.png` for logos, `-<size>h.png` for isotypes 
 
 ## Sizes
 
-The logo is 5.52 : 1. Its SVG is `552.23 × 100` units, where 100 is the height of the `l`. Keep one x-height (about 76 units) clear on every side. The isotype is `63.49 × 132.14` units.
+The logo is 5.43 : 1. Its SVG is `552.23 × 101.7` units: 100 is the height of the `l`, and the last 1.7 is the overshoot of the round letters below the baseline. Keep one x-height (about 76 units) clear on every side. The isotype is `63.49 × 132.14` units.
 
 ## In a web page
 

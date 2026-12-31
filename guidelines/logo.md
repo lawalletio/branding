@@ -11,7 +11,7 @@
 - **Wordmark**: `lawallet`, lowercase, Geist ExtraBold (800), letter-spacing −6%. The first `l` is opened slightly from the `a` (0.03 em).
 - **Isotype**: three shapes, one per network. Lower ring: Lightning blue `#4C8DFF`. Upper ring: dollar teal `#009393`. Bar: Bitcoin orange `#F7931A`.
 - **Lockup**: the isotype stands on the baseline and reaches the top of the `l`. It sits a quarter of its own bar thickness from the `t`.
-- **Proportion**: 5.52 : 1. The height of the logo is the height of the `l`.
+- **Proportion**: 5.43 : 1. The height of the logo is the height of the `l` plus a hair below the baseline, where the round letters overshoot it. Never trim the file to the baseline.
 - **Clear space**: one x-height on every side (about three quarters of the logo's height). Nothing enters it: no text, no edge, no other mark.
 
 ## Versions
